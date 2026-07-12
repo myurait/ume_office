@@ -219,7 +219,7 @@
       background: var(--cream);
       z-index: 105;
       padding: 100px 32px 40px;
-      display: flex;
+      display: none;
       flex-direction: column;
       gap: 4px;
       transform: translateX(100%);
@@ -797,6 +797,27 @@
       display: block;
     }
 
+    .access-map-link {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: var(--white);
+      color: var(--sage-800);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .access-map-link:hover {
+      background: var(--sage-700);
+      color: var(--white);
+      border-color: var(--sage-700);
+    }
+
     .access-info {
       display: flex;
       flex-direction: column;
@@ -856,6 +877,7 @@
     .contact {
       background: linear-gradient(180deg, var(--sage-50) 0%, var(--sage-100) 100%);
       position: relative;
+      overflow: hidden;
     }
 
     .contact::before,
@@ -1122,50 +1144,83 @@
     }
 
     /* ================ RESPONSIVE ================ */
-    @media (max-width: 960px) {
-      .services-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1080px) {
+      section { padding: 120px 0; }
+      .section-head { margin-bottom: 64px; }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      /* 3枚目が単独になるのを中央寄せに */
+      .services-grid > .service-card:nth-child(3) {
+        grid-column: 1 / -1;
+        max-width: 560px;
+        justify-self: center;
+      }
+
       .about-inner,
-      .access-inner,
-      .contact-inner {
+      .access-inner {
         grid-template-columns: 1fr;
-        gap: 56px;
+        gap: 64px;
       }
       .about-visual { max-width: 480px; margin: 0 auto; }
-      .footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 40px;
-      }
-      .footer-brand-col { grid-column: 1 / -1; }
+      .about-badge { right: 0; }
     }
 
     @media (max-width: 720px) {
-      section { padding: 96px 0; }
-      .container, .header-inner, .hero-inner { padding: 0 24px; }
+      section { padding: 88px 0; }
+      .container, .header-inner, .hero-inner { padding: 0 20px; }
       .nav-desktop, .header-cta { display: none; }
       .menu-toggle { display: block; }
+      .nav-mobile { display: flex; }
 
-      .section-head { margin-bottom: 56px; }
+      .section-head { margin-bottom: 48px; }
 
-      .service-card { padding: 40px 28px; }
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .services-grid > .service-card:nth-child(3) {
+        grid-column: auto;
+        max-width: none;
+        justify-self: stretch;
+      }
+      .service-card { padding: 36px 24px; }
+
+      .hero {
+        padding: 112px 0 72px;
+        min-height: auto;
+      }
+      .hero-eyebrow { margin-bottom: 24px; letter-spacing: 0.2em; }
+      .hero-title { margin-bottom: 24px; letter-spacing: 0; }
+      .hero-lead { margin-bottom: 32px; }
+      .hero-actions { gap: 12px; }
+      .btn { padding: 16px 28px; font-size: 14px; }
 
       .about-badge {
         right: 0;
-        bottom: -24px;
-        padding: 16px 20px;
+        bottom: -20px;
+        padding: 14px 18px;
         font-size: 12px;
+        max-width: 200px;
       }
-      .about-badge strong { font-size: 24px; }
+      .about-badge strong { font-size: 22px; }
       .about-name { flex-direction: column; align-items: flex-start; gap: 4px; }
-      .about-name .name-jp { font-size: 28px; }
+      .about-name .name-jp { font-size: 26px; }
       .about-facts { grid-template-columns: 1fr; gap: 16px; }
 
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .contact-form { padding: 28px 20px; }
+      .form-row.two-col { grid-template-columns: 1fr; }
+      .contact-phone { padding: 24px; }
+      .contact-phone-number { font-size: 30px; }
+
+      .access-map { aspect-ratio: 16 / 12; }
       .access-item {
         grid-template-columns: 1fr;
         gap: 6px;
       }
-
-      .contact-form { padding: 32px 24px; }
-      .form-row.two-col { grid-template-columns: 1fr; }
 
       .footer-top {
         grid-template-columns: 1fr;
@@ -1178,6 +1233,15 @@
       }
 
       .hero-scroll { display: none; }
+    }
+
+    @media (max-width: 380px) {
+      .container, .header-inner, .hero-inner { padding: 0 16px; }
+      .header-inner { height: 68px; }
+      .hero { padding: 96px 0 64px; }
+      .hero-title { line-height: 1.3; }
+      .service-card { padding: 32px 20px; }
+      .contact-phone-number { font-size: 26px; }
     }
   </style>
 </head>
@@ -1379,12 +1443,17 @@
 
       <div class="access-inner">
         <div class="access-map reveal">
-          <!-- 実際の運用時にはここにGoogle Maps埋め込みiframeを差し替え -->
+          <!-- 実運用時: Googleマップの[共有]→[地図を埋め込む]から取得できる https://www.google.com/maps/embed?pb=... 形式のURLに差し替えてください。 -->
           <iframe
             title="事務所の地図"
-            src="https://www.google.com/maps?q=%E9%95%B7%E9%87%8E%E7%9C%8C%E9%95%B7%E9%87%8E%E5%B8%82&output=embed"
+            src="https://maps.google.com/maps?ll=36.648583,138.194953&z=14&t=m&output=embed"
             loading="lazy"
+            allowfullscreen
             referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a class="access-map-link"
+             href="https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E9%87%8E%E7%9C%8C%E9%95%B7%E9%87%8E%E5%B8%82"
+             target="_blank"
+             rel="noopener noreferrer">Googleマップで開く</a>
         </div>
 
         <div class="access-info reveal">
