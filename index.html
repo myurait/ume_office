@@ -235,10 +235,32 @@
       stroke-linejoin: round;
     }
 
+    .header-mail-mobile {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--sage-700);
+      border: 1.5px solid var(--sage-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-mail-mobile svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     /* SP: スティッキーヘッダー直下のタブ風メニュー */
     .header-tabs {
       display: none;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       border-top: 1px solid var(--border);
       background: var(--white);
     }
@@ -247,17 +269,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 8px;
-      font-size: 14px;
+      padding: 9px 4px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--ink);
-      border-bottom: 1px solid var(--border);
     }
-
-    .header-tabs a:nth-child(odd) { border-right: 1px solid var(--border); }
-    .header-tabs a:nth-child(n+3) { border-bottom: none; }
-    .header-tabs a:last-child { color: var(--sage-700); }
 
     /* ================ HERO ================ */
     .hero {
@@ -1072,7 +1089,7 @@
       .nav-desktop { display: none; }
       .header-actions { display: flex; }
       .header-tabs { display: grid; }
-      html { scroll-padding-top: 176px; }
+      html { scroll-padding-top: 128px; }
 
       .section-head { margin-bottom: 36px; }
 
@@ -1086,10 +1103,10 @@
         justify-self: stretch;
       }
       .service-card { --card-pad: 24px; }
-      .service-photo { height: 150px; margin-bottom: 24px; }
+      .service-photo { height: 150px; }
 
       .hero {
-        padding: 200px 0 72px;
+        padding: 148px 0 72px;
         min-height: auto;
       }
       .hero-eyebrow { margin-bottom: 24px; letter-spacing: 0.2em; }
@@ -1128,7 +1145,7 @@
     @media (max-width: 380px) {
       .container, .header-inner, .hero-inner { padding: 0 16px; }
       .header-inner { height: 68px; }
-      .hero { padding: 184px 0 64px; }
+      .hero { padding: 136px 0 64px; }
       .hero-title { line-height: 1.3; }
       .service-card { --card-pad: 20px; }
       .contact-phone-number { font-size: 26px; }
@@ -1158,6 +1175,9 @@
       </nav>
 
       <div class="header-actions">
+        <a class="header-mail-mobile" href="#contact" aria-label="お問い合わせフォームへ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
         <a class="header-tel-mobile" href="tel:00000000000" aria-label="電話をかける">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         </a>
@@ -1168,7 +1188,6 @@
       <a href="#services">業務内容</a>
       <a href="#about">代表紹介</a>
       <a href="#access">アクセス</a>
-      <a href="#contact">お問い合わせ</a>
     </nav>
   </header>
 
