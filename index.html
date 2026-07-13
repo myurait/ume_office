@@ -144,7 +144,7 @@
       align-items: center;
     }
 
-    .nav-desktop a {
+    .nav-desktop a:not(.header-cta):not(.header-tel) {
       position: relative;
       font-size: 14px;
       font-weight: 700;
@@ -154,7 +154,7 @@
       padding: 4px 0;
     }
 
-    .nav-desktop a::after {
+    .nav-desktop a:not(.header-cta):not(.header-tel)::after {
       content: '';
       position: absolute;
       left: 0;
@@ -167,8 +167,8 @@
       transition: transform 0.3s ease;
     }
 
-    .nav-desktop a:hover { color: var(--sage-600); }
-    .nav-desktop a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-desktop a:not(.header-cta):not(.header-tel):hover { color: var(--sage-600); }
+    .nav-desktop a:not(.header-cta):not(.header-tel):hover::after { transform: scaleX(1); transform-origin: left; }
 
     .header-cta {
       background: var(--sage-700);
@@ -235,73 +235,29 @@
       stroke-linejoin: round;
     }
 
-    /* Mobile menu button */
-    .menu-toggle {
+    /* SP: スティッキーヘッダー直下のタブ風メニュー */
+    .header-tabs {
       display: none;
-      width: 44px;
-      height: 44px;
-      position: relative;
-      z-index: 110;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--border);
+      background: var(--white);
     }
 
-    .menu-toggle span {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      height: 2px;
-      background: var(--ink);
-      transition: transform 0.3s ease, top 0.3s ease, opacity 0.2s ease;
-    }
-    .menu-toggle span:nth-child(1) { top: 15px; }
-    .menu-toggle span:nth-child(2) { top: 21px; }
-    .menu-toggle span:nth-child(3) { top: 27px; }
-
-    .menu-toggle.is-open span:nth-child(1) { top: 21px; transform: rotate(45deg); }
-    .menu-toggle.is-open span:nth-child(2) { opacity: 0; }
-    .menu-toggle.is-open span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
-
-    .nav-mobile {
-      position: fixed;
-      inset: 0;
-      background: var(--cream);
-      z-index: 105;
-      padding: 100px 32px 40px;
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      transform: translateX(100%);
-      transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
-      overflow-y: auto;
-    }
-
-    .nav-mobile.is-open { transform: translateX(0); }
-
-    .nav-mobile a {
-      padding: 20px 8px;
-      border-bottom: 1px solid var(--border);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--ink);
+    .header-tabs a {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-    }
-
-    .nav-mobile a .nav-num {
-      font-family: var(--font-en);
-      font-weight: 500;
-      font-size: 13px;
-      color: var(--sage-500);
-      letter-spacing: 0.15em;
-    }
-
-    .nav-mobile .header-cta {
-      margin-top: 24px;
-      text-align: center;
+      align-items: center;
       justify-content: center;
-      display: inline-block;
-      align-self: flex-start;
+      padding: 13px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
     }
+
+    .header-tabs a:nth-child(odd) { border-right: 1px solid var(--border); }
+    .header-tabs a:nth-child(n+3) { border-bottom: none; }
+    .header-tabs a:last-child { color: var(--sage-700); }
 
     /* ================ HERO ================ */
     .hero {
@@ -407,7 +363,7 @@
       justify-content: center;
       padding: 18px 36px;
       border-radius: 999px;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.08em;
       white-space: nowrap;
@@ -427,13 +383,14 @@
 
     .hero-actions .btn-primary {
       padding: 22px 56px;
-      font-size: 17px;
+      font-size: 18px;
     }
 
     .hero-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      margin-left: 12px;
       font-size: 15px;
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -530,7 +487,7 @@
     /* イメージ写真。実運用時に <img> へ差し替えるプレースホルダー */
     .service-photo {
       height: 180px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
       background: linear-gradient(135deg, var(--sage-100), var(--sage-200));
       display: flex;
       align-items: center;
@@ -734,6 +691,8 @@
 
     .access-map {
       aspect-ratio: 4 / 3;
+      width: 100%;
+      align-self: center;
       border-radius: 8px;
       overflow: hidden;
       background: var(--sage-100);
@@ -1112,8 +1071,8 @@
       .container, .header-inner, .hero-inner { padding: 0 20px; }
       .nav-desktop { display: none; }
       .header-actions { display: flex; }
-      .menu-toggle { display: block; }
-      .nav-mobile { display: flex; }
+      .header-tabs { display: grid; }
+      html { scroll-padding-top: 176px; }
 
       .section-head { margin-bottom: 36px; }
 
@@ -1130,7 +1089,7 @@
       .service-photo { height: 150px; margin-bottom: 24px; }
 
       .hero {
-        padding: 112px 0 72px;
+        padding: 200px 0 72px;
         min-height: auto;
       }
       .hero-eyebrow { margin-bottom: 24px; letter-spacing: 0.2em; }
@@ -1169,7 +1128,7 @@
     @media (max-width: 380px) {
       .container, .header-inner, .hero-inner { padding: 0 16px; }
       .header-inner { height: 68px; }
-      .hero { padding: 96px 0 64px; }
+      .hero { padding: 184px 0 64px; }
       .hero-title { line-height: 1.3; }
       .service-card { --card-pad: 20px; }
       .contact-phone-number { font-size: 26px; }
@@ -1202,18 +1161,14 @@
         <a class="header-tel-mobile" href="tel:00000000000" aria-label="電話をかける">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
       </div>
     </div>
 
-    <nav class="nav-mobile" id="navMobile" aria-label="モバイルナビゲーション">
-      <a href="#services"><span>業務内容</span><span class="nav-num">01</span></a>
-      <a href="#about"><span>代表紹介</span><span class="nav-num">02</span></a>
-      <a href="#access"><span>アクセス</span><span class="nav-num">03</span></a>
-      <a href="#contact"><span>お問い合わせ</span><span class="nav-num">04</span></a>
-      <a class="header-cta" href="tel:00000000000">お電話でのご相談 000-0000-0000</a>
+    <nav class="header-tabs" aria-label="ページ内メニュー">
+      <a href="#services">業務内容</a>
+      <a href="#about">代表紹介</a>
+      <a href="#access">アクセス</a>
+      <a href="#contact">お問い合わせ</a>
     </nav>
   </header>
 
@@ -1231,7 +1186,7 @@
       </p>
       <div class="hero-actions reveal">
         <a href="#contact" class="btn btn-primary">ご相談はこちら</a>
-        <a href="#services" class="hero-link">サービスを見る</a>
+        <a href="#services" class="hero-link">サービスを見る→</a>
       </div>
     </div>
   </section>
@@ -1534,28 +1489,6 @@
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    // ===== Mobile menu =====
-    const menuToggle = document.getElementById('menuToggle');
-    const navMobile = document.getElementById('navMobile');
-
-    const closeMenu = () => {
-      menuToggle.classList.remove('is-open');
-      navMobile.classList.remove('is-open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    };
-
-    menuToggle.addEventListener('click', () => {
-      const isOpen = menuToggle.classList.toggle('is-open');
-      navMobile.classList.toggle('is-open', isOpen);
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
-
-    navMobile.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', closeMenu);
-    });
 
     // ===== Reveal on scroll =====
     const revealItems = document.querySelectorAll('.reveal');
