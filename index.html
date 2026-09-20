@@ -5,14 +5,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>梅里行政書士事務所 | 千葉県佐倉市の農地・空き家・相続</title>
-  <meta name="description" content="千葉県佐倉市を拠点とする行政書士事務所。農地転用・農振除外、空家対策、相続手続きなど、農地・空き家・相続に関する許認可・届出・更新の申請をサポートします。">
+  <meta name="description" content="千葉県佐倉市の行政書士事務所。農地転用・農振除外、空家対策、相続手続きなど、農地・空き家・相続に関する許認可・届出・更新の申請をサポートします。">
   <!-- 開発用: クライアント確認のため noindex を維持しています。本番インフラへ配置する前にこの1行を削除すること -->
   <meta name="robots" content="noindex, nofollow">
 
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+
   <!-- OGP -->
+  <meta property="og:site_name" content="梅里行政書士事務所">
   <meta property="og:title" content="梅里行政書士事務所 | 千葉県佐倉市の農地・空き家・相続">
-  <meta property="og:description" content="千葉県佐倉市の行政書士事務所。農地・空き家・相続に関する許認可・届出・更新の申請を地域密着でサポート。">
+  <meta property="og:description" content="千葉県佐倉市の行政書士事務所。農地転用・農振除外、空家対策、相続手続きなど、農地・空き家・相続に関する許認可・届出・更新の申請をサポートします。">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <!-- 公開URLは仮設定。本番公開時にドメインを確認すること。 -->
+  <meta property="og:url" content="https://umesato-yuki.com/">
+  <meta property="og:image" content="https://umesato-yuki.com/assets/images/ogp.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="田園風景を背景に、梅里行政書士事務所の名称と農地・空き家・相続の業務分野を表示">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://umesato-yuki.com/assets/images/ogp.jpg">
+  <meta name="twitter:image:alt" content="田園風景を背景に、梅里行政書士事務所の名称と農地・空き家・相続の業務分野を表示">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -275,8 +291,13 @@
       letter-spacing: 0.06em;
       color: var(--ink);
       text-decoration: underline;
+      text-decoration-color: var(--sage-700);
       text-decoration-thickness: 2px;
       text-underline-offset: 3px;
+    }
+
+    .header-tabs a + a {
+      border-left: 1px solid var(--border);
     }
 
     /* ================ HERO ================ */
@@ -287,23 +308,10 @@
       align-items: center;
       padding: 120px 0 80px;
       overflow: hidden;
+      /* 田畑と奥へ続く畦道を残し、文字側に明るいベールを重ねる。 */
       background:
-        radial-gradient(ellipse at 85% 20%, rgba(200, 115, 74, 0.10), transparent 55%),
-        radial-gradient(ellipse at 10% 90%, rgba(62, 138, 45, 0.14), transparent 60%),
-        linear-gradient(180deg, var(--cream) 0%, var(--sage-50) 100%);
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      right: -200px;
-      width: 800px;
-      height: 800px;
-      border-radius: 50%;
-      background: radial-gradient(circle at center, rgba(62, 138, 45, 0.08), transparent 60%);
-      transform: translateY(-50%);
-      pointer-events: none;
+        linear-gradient(90deg, rgba(250, 247, 241, 0.96) 0%, rgba(250, 247, 241, 0.87) 42%, rgba(250, 247, 241, 0.42) 74%, rgba(250, 247, 241, 0.12) 100%),
+        url('assets/images/mv_bg.jpg') 62% 56% / cover no-repeat;
     }
 
     .hero-inner {
@@ -465,9 +473,8 @@
       --card-pad: 36px;
       background: var(--white);
       border-radius: 16px;
-      padding: 0 0 var(--card-pad);
+      padding: 0 0 calc(var(--card-pad) - 8px);
       border: 1px solid var(--border);
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -484,53 +491,35 @@
       }
     }
 
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--sage-500), var(--terracotta));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-lg);
-      border-color: transparent;
-    }
-    .service-card:hover::before { transform: scaleX(1); }
-
-    /* イメージ写真。実運用時に <img> へ差し替えるプレースホルダー */
+    /* 空き家の屋根と玄関が入る比率で揃え、写真ごとに注視点を調整する。 */
     .service-photo {
-      height: 180px;
+      aspect-ratio: 6 / 5;
       margin-bottom: 22px;
-      background: linear-gradient(135deg, var(--sage-100), var(--sage-200));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--sage-700);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      overflow: hidden;
+      position: relative;
+      background: var(--sage-100);
     }
+
+    .service-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .service-photo--farmland img {
+      object-position: 50% 100%;
+      transform: scale(1.08);
+      transform-origin: 50% 100%;
+    }
+
+    .service-photo--vacant img { object-position: 50% 23%; }
+    .service-photo--inheritance img { object-position: 50% 55%; }
 
     .service-head {
       padding: 0 var(--card-pad);
       margin-bottom: 14px;
-    }
-
-    .service-num {
-      display: block;
-      font-family: var(--font-en);
-      font-weight: 500;
-      font-size: 14px;
-      letter-spacing: 0.28em;
-      color: var(--terracotta);
-      margin-bottom: 6px;
     }
 
     .service-title {
@@ -611,31 +600,28 @@
 
     .about-visual {
       position: relative;
+      width: 100%;
     }
 
     .about-photo {
       aspect-ratio: 4 / 5;
       border-radius: 8px;
-      background:
-        linear-gradient(135deg, rgba(62, 138, 45, 0.2), rgba(200, 115, 74, 0.15)),
-        var(--sage-200);
+      background: var(--sage-100);
       position: relative;
       overflow: hidden;
       box-shadow: var(--shadow-lg);
     }
 
-    .about-photo::after {
-      content: 'PHOTO';
+    /* 空の余白を抑え、顔が上から約1/3に収まる上半身の構図にする。 */
+    .about-photo img {
       position: absolute;
       inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-en);
-      font-size: 14px;
-      letter-spacing: 0.4em;
-      color: var(--sage-700);
-      opacity: 0.6;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 60% 100%;
+      transform: scale(1.22);
+      transform-origin: 60% 100%;
     }
 
     .about-visual::before {
@@ -702,6 +688,7 @@
     /* ================ ACCESS ================ */
     .access {
       background: var(--white);
+      padding-bottom: 112px;
     }
 
     .access-inner {
@@ -767,9 +754,7 @@
       grid-template-columns: 140px 1fr;
       gap: 24px;
       padding-bottom: 28px;
-      border-bottom: 1px solid var(--border);
     }
-    .access-item:last-child { border-bottom: none; }
 
     .access-label {
       display: flex;
@@ -801,6 +786,7 @@
     /* ================ CONTACT ================ */
     .contact {
       background: linear-gradient(180deg, var(--sage-50) 0%, var(--sage-100) 100%);
+      padding-top: 112px;
       position: relative;
       overflow: hidden;
     }
@@ -863,14 +849,8 @@
       font-weight: 700;
       color: var(--sage-800);
       letter-spacing: 0.06em;
-      margin-bottom: 8px;
       line-height: 1.1;
       display: inline-block;
-    }
-
-    .contact-phone-hours {
-      font-size: 13px;
-      color: var(--ink-muted);
     }
 
     .contact-form {
@@ -916,9 +896,15 @@
       color: var(--white);
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      padding: 3px 8px;
+      line-height: 1.5;
+      letter-spacing: 0;
+      padding: 1px 4px;
       border-radius: 3px;
+    }
+
+    .required > span {
+      display: inline-block;
+      transform: translate(-0.5px, -0.5px);
     }
 
     .field-input,
@@ -935,6 +921,11 @@
       transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
+    .field-input,
+    .field-textarea {
+      padding: 12px 14px;
+    }
+
     .field-input:focus,
     .field-textarea:focus,
     .field-select:focus {
@@ -945,7 +936,7 @@
     }
 
     .field-textarea {
-      min-height: 140px;
+      min-height: 160px;
       resize: vertical;
       line-height: 1.7;
     }
@@ -1100,6 +1091,7 @@
         gap: 56px;
       }
       .about-visual { max-width: 480px; margin: 0 auto; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
     }
 
     @media (max-width: 720px) {
@@ -1122,28 +1114,35 @@
         justify-self: stretch;
       }
       .service-card { --card-pad: 24px; }
-      .service-photo { height: 150px; }
 
       .hero {
         padding: 148px 0 72px;
         min-height: auto;
+        background-image:
+          linear-gradient(180deg, rgba(250, 247, 241, 0.94) 0%, rgba(250, 247, 241, 0.86) 55%, rgba(250, 247, 241, 0.40) 100%),
+          url('assets/images/mv_bg.jpg');
+        background-position: center, 62% 48%;
       }
       .hero-eyebrow { margin-bottom: 24px; letter-spacing: 0.2em; }
       .hero-title { margin-bottom: 24px; letter-spacing: 0; }
       .hero-lead { margin-bottom: 32px; }
       .hero-actions { gap: 20px; }
       .hero-actions .btn-primary { padding: 18px 44px; font-size: 16px; }
+      .hero-link { display: none; }
 
+      .about-visual { padding-left: 20px; }
+      .about-visual::before { left: 0; }
       .about-name { flex-direction: column; align-items: flex-start; gap: 4px; }
       .about-name .name-jp { font-size: 26px; }
       .about-facts { grid-template-columns: 1fr; gap: 16px; }
 
-      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .contact { padding-top: 80px; }
       .contact-form { padding: 28px 20px; }
       .form-row.two-col { grid-template-columns: 1fr; }
       .contact-phone { padding: 24px; }
       .contact-phone-number { font-size: 30px; }
 
+      .access { padding-bottom: 80px; }
       .access-map { aspect-ratio: 16 / 12; }
       .access-item {
         grid-template-columns: 1fr;
@@ -1235,17 +1234,17 @@
       <div class="section-head reveal">
         <h2 class="section-title">業務内容</h2>
         <p class="section-lead">
-          千葉県佐倉市を拠点に、農地・空き家・相続に関わる許認可・届出・更新の申請をサポートします。
+          土地や建物の状況、ご家族の事情を伺い、必要な手続きと進め方をご案内します。
         </p>
       </div>
 
       <div class="services-grid">
         <!-- Service 1: 農地 -->
         <article class="service-card reveal">
-          <!-- 実運用時: 農地の実写真(<img>)に差し替え -->
-          <div class="service-photo" aria-hidden="true">農地のイメージ写真(準備中)</div>
+          <div class="service-photo service-photo--farmland">
+            <img src="assets/images/nouchi.jpg" alt="木々に囲まれた農地" width="1477" height="1108" loading="lazy" decoding="async">
+          </div>
           <div class="service-head">
-            <span class="service-num">01</span>
             <h3 class="service-title">農地</h3>
           </div>
           <p class="service-desc">
@@ -1260,10 +1259,10 @@
 
         <!-- Service 2: 空家・空き地 -->
         <article class="service-card reveal">
-          <!-- 実運用時: 空き家の実写真(<img>)に差し替え -->
-          <div class="service-photo" aria-hidden="true">空き家のイメージ写真(準備中)</div>
+          <div class="service-photo service-photo--vacant">
+            <img src="assets/images/akiya.jpg" alt="庭のある二階建ての空き家" width="1108" height="1477" loading="lazy" decoding="async">
+          </div>
           <div class="service-head">
-            <span class="service-num">02</span>
             <h3 class="service-title">空家・空き地</h3>
           </div>
           <p class="service-desc">
@@ -1280,10 +1279,10 @@
 
         <!-- Service 3: 相続 -->
         <article class="service-card reveal">
-          <!-- 実運用時: 相続相談の実写真(<img>)に差し替え -->
-          <div class="service-photo" aria-hidden="true">相続相談のイメージ写真(準備中)</div>
+          <div class="service-photo service-photo--inheritance">
+            <img src="assets/images/souzoku.jpg" alt="家の模型と書類、鍵を並べた相続手続きのイメージ" width="1448" height="1086" loading="lazy" decoding="async">
+          </div>
           <div class="service-head">
-            <span class="service-num">03</span>
             <h3 class="service-title">相続</h3>
           </div>
           <p class="service-desc">
@@ -1305,7 +1304,9 @@
     <div class="container">
       <div class="about-inner">
         <div class="about-visual reveal">
-          <div class="about-photo"></div>
+          <div class="about-photo">
+            <img src="assets/images/daihyo.jpg" alt="梅里行政書士事務所 代表の梅里勇輝" width="1024" height="1535" loading="lazy" decoding="async">
+          </div>
         </div>
 
         <div class="about-text reveal">
@@ -1339,10 +1340,6 @@
             <div class="about-fact">
               <dt>専門分野</dt>
               <dd>農地・空き家・相続</dd>
-            </div>
-            <div class="about-fact">
-              <dt>対応エリア</dt>
-              <dd>千葉県佐倉市および近隣市町村</dd>
             </div>
           </dl>
         </div>
@@ -1413,7 +1410,6 @@
           <div class="contact-phone">
             <div class="contact-phone-label">お電話でのご相談</div>
             <a class="contact-phone-number" href="tel:08050327569">080-5032-7569</a>
-            <div class="contact-phone-hours">平日 9:00 – 18:00 / 土日祝は要予約</div>
           </div>
         </div>
 
@@ -1421,7 +1417,7 @@
           <h3 class="contact-form-title">フォームでのご相談</h3>
           <div class="form-row two-col">
             <div>
-              <label class="field-label" for="name">お名前 <span class="required">必須</span></label>
+              <label class="field-label" for="name">お名前 <span class="required"><span>必須</span></span></label>
               <input class="field-input" type="text" id="name" name="name" required autocomplete="name">
             </div>
             <div>
@@ -1432,7 +1428,7 @@
 
           <div class="form-row two-col">
             <div>
-              <label class="field-label" for="tel">電話番号 <span class="required">必須</span></label>
+              <label class="field-label" for="tel">電話番号 <span class="required"><span>必須</span></span></label>
               <input class="field-input" type="tel" id="tel" name="tel" required autocomplete="tel">
             </div>
             <div>
@@ -1442,18 +1438,18 @@
           </div>
 
           <div class="form-row">
-            <label class="field-label" for="topic">ご相談内容の種類 <span class="required">必須</span></label>
+            <label class="field-label" for="topic">ご相談内容の種類 <span class="required"><span>必須</span></span></label>
             <select class="field-select" id="topic" name="topic" required>
               <option value="">選択してください</option>
-              <option value="farmland">農地について(農地法・農振除外・地域計画)</option>
-              <option value="vacant">空家・空き地について(空家対策・国庫帰属・空き家バンク)</option>
-              <option value="inheritance">相続について(遺産分割・遺言・相続人調査)</option>
+              <option value="farmland">農地(農地法・農振除外・地域計画)</option>
+              <option value="vacant">空家・空き地(空家対策・国庫帰属・空き家バンク)</option>
+              <option value="inheritance">相続(遺産分割・遺言・相続人調査)</option>
               <option value="other">その他 / まずは相談したい</option>
             </select>
           </div>
 
           <div class="form-row">
-            <label class="field-label" for="message">ご相談内容 <span class="required">必須</span></label>
+            <label class="field-label" for="message">ご相談内容 <span class="required"><span>必須</span></span></label>
             <textarea class="field-textarea" id="message" name="message" required placeholder="ご相談内容をお書きください。例）親から相続した農地を宅地にしたいが、手続きが分からないので相談したい。"></textarea>
           </div>
 
