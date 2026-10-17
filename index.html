@@ -477,6 +477,14 @@
       min-width: 0;
     }
 
+    /* PC・タブレットでは常に開いた状態で表示し、見出しは押せない */
+    .service-toggle {
+      display: block;
+      list-style: none;
+      cursor: default;
+    }
+    .service-toggle::-webkit-details-marker { display: none; }
+
     .service-head {
       position: relative;
       display: flex;
@@ -1040,6 +1048,14 @@
       transform: translateY(0);
     }
 
+    @keyframes service-open {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .service-card[open] .service-body { animation: none; }
+    }
+
     /* ================ RESPONSIVE ================ */
     @media (max-width: 1080px) {
       .nav-desktop { gap: 24px; }
@@ -1068,15 +1084,64 @@
 
       .section-head { margin-bottom: 36px; }
 
+      /* SP は業務名だけを並べ、押すと説明文と掲載項目が開く */
       .services-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 0;
+        border-top: 1px solid var(--border);
       }
+      .service-card { border-bottom: 1px solid var(--border); }
+      .service-toggle { cursor: pointer; }
       .service-head {
-        min-height: 64.8px;
-        padding: 12px 0;
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr) 20px;
+        gap: 14px;
+        min-height: 0;
+        padding: 10px 0;
+        margin: 0;
+        overflow: visible;
       }
-      .service-title { font-size: 22px; }
+      .service-head::after {
+        content: '';
+        width: 20px;
+        height: 20px;
+        background:
+          linear-gradient(var(--sage-700), var(--sage-700)) center / 14px 2px no-repeat,
+          linear-gradient(var(--sage-700), var(--sage-700)) center / 2px 14px no-repeat;
+      }
+      .service-card[open] .service-head::after {
+        background: linear-gradient(var(--sage-700), var(--sage-700)) center / 14px 2px no-repeat;
+      }
+      .service-photo {
+        position: relative;
+        inset: auto;
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .service-photo::after { display: none; }
+      .service-title {
+        max-width: none;
+        font-size: 19px;
+      }
+      .service-body { padding: 0 0 16px; }
+      .service-card[open] .service-body { animation: service-open .22s ease-out; }
+      .service-desc {
+        margin: 0 0 10px;
+        padding-left: 19px;
+        font-size: 13px;
+        line-height: 1.75;
+      }
+      .service-list {
+        margin: 0;
+        padding: 12px 14px 12px 16px;
+        background: var(--sage-50);
+        border-left: 3px solid var(--sage-700);
+        border-radius: 0 8px 8px 0;
+        font-size: 15px;
+        line-height: 1.6;
+      }
       .hero {
         padding: 148px 0 72px;
         min-height: auto;
@@ -1201,13 +1266,13 @@
 
       <div class="services-grid">
         <!-- Service 1: 農地 -->
-        <article class="service-card reveal">
-          <div class="service-head">
+        <details class="service-card reveal" open>
+          <summary class="service-toggle"><div class="service-head">
             <div class="service-photo service-photo--farmland" aria-hidden="true">
               <img src="assets/images/nouchi.jpg" alt="" width="1477" height="1108" loading="lazy" decoding="async">
             </div>
             <h3 class="service-title">農地</h3>
-          </div>
+          </div></summary>
           <div class="service-body">
             <p class="service-desc">
               農地を売る・貸す・別の用途に使うなど、土地の活用に必要な手続きをお手伝いします。
@@ -1218,16 +1283,16 @@
               <li>地域計画の区域内農地の相談</li>
             </ul>
           </div>
-        </article>
+        </details>
 
         <!-- Service 2: 空家・空き地 -->
-        <article class="service-card reveal">
-          <div class="service-head">
+        <details class="service-card reveal" open>
+          <summary class="service-toggle"><div class="service-head">
             <div class="service-photo service-photo--vacant" aria-hidden="true">
               <img src="assets/images/akiya-adjusted.jpg" alt="" width="1087" height="1447" loading="lazy" decoding="async">
             </div>
             <h3 class="service-title">空家・空き地</h3>
-          </div>
+          </div></summary>
           <div class="service-body">
             <p class="service-desc">
               使っていない家や土地の管理・活用、手放す際の手続きについてご相談いただけます。
@@ -1239,16 +1304,16 @@
               <li>空き家バンク登録</li>
             </ul>
           </div>
-        </article>
+        </details>
 
         <!-- Service 3: 相続 -->
-        <article class="service-card reveal">
-          <div class="service-head">
+        <details class="service-card reveal" open>
+          <summary class="service-toggle"><div class="service-head">
             <div class="service-photo service-photo--inheritance" aria-hidden="true">
               <img src="assets/images/souzoku.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async">
             </div>
             <h3 class="service-title">相続</h3>
-          </div>
+          </div></summary>
           <div class="service-body">
             <p class="service-desc">
               土地や建物を受け継ぐ際の手続きや、ご家族に財産を残すための準備をお手伝いします。
@@ -1259,15 +1324,15 @@
               <li>相続人調査</li>
             </ul>
           </div>
-        </article>
+        </details>
         <!-- Service 4: 事業・道路 -->
-        <article class="service-card reveal">
-          <div class="service-head">
+        <details class="service-card reveal" open>
+          <summary class="service-toggle"><div class="service-head">
             <div class="service-photo service-photo--business" aria-hidden="true">
               <img src="assets/images/business-road.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async">
             </div>
             <h3 class="service-title">事業・道路</h3>
-          </div>
+          </div></summary>
           <div class="service-body">
             <p class="service-desc">
               事業の開始・継続や、道路の一部を使用する際に必要な手続きをお手伝いします。
@@ -1279,16 +1344,16 @@
               <li>建設業許可の更新</li>
             </ul>
           </div>
-        </article>
+        </details>
 
         <!-- Service 5: 消防・環境 -->
-        <article class="service-card reveal">
-          <div class="service-head">
+        <details class="service-card reveal" open>
+          <summary class="service-toggle"><div class="service-head">
             <div class="service-photo service-photo--environment" aria-hidden="true">
               <img src="assets/images/fire-environment.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async">
             </div>
             <h3 class="service-title">消防・環境</h3>
-          </div>
+          </div></summary>
           <div class="service-body">
             <p class="service-desc">
               店舗・事業所の安全管理や、保管している廃棄物に関する届出をお手伝いします。
@@ -1300,7 +1365,7 @@
               <li>PCB廃棄物に関する届出</li>
             </ul>
           </div>
-        </article>
+        </details>
       </div>
     </div>
   </section>
@@ -1529,6 +1594,20 @@
     } else {
       revealItems.forEach((el) => el.classList.add('is-visible'));
     }
+
+    // ===== Service cards: SP は閉じて並べ、PC・タブレットは常に開く =====
+    const spCards = window.matchMedia('(max-width: 720px)');
+    const serviceCards = document.querySelectorAll('.service-card');
+    const syncServiceCards = () => {
+      serviceCards.forEach((card) => { card.open = !spCards.matches; });
+    };
+    syncServiceCards();
+    spCards.addEventListener('change', syncServiceCards);
+    document.querySelectorAll('.service-toggle').forEach((toggle) => {
+      toggle.addEventListener('click', (e) => {
+        if (!spCards.matches) e.preventDefault();
+      });
+    });
 
     // ===== Auto year =====
     document.getElementById('year').textContent = new Date().getFullYear();
