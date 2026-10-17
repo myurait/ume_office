@@ -1,0 +1,8 @@
+Built-in image_gen / photorealistic-natural
+
+Use case: photorealistic-natural
+Asset type: decorative service-card photograph for a Japanese administrative scrivener office website, category 消防・環境 (fire-safety and environmental administrative filings).
+Primary request: An understated realistic editorial photo inside a well-maintained modest Japanese business premises. A recognizable red portable fire extinguisher stands neatly on its small base at the edge of a warm light-grey corridor wall near a large window. Through the window, softly visible green trees and a small courtyard suggest a clean, cared-for working environment. An ordinary real business interior, not a showroom. Make the red extinguisher and surrounding daylight/greenery clearly distinguishable even in a thumbnail.
+Composition: landscape 4:3, eye-height slightly lowered, fire extinguisher and nearby window within the central two thirds, enough surrounding context for a 6:5 crop or square thumbnail. No excessive blank wall. Natural photographic perspective.
+Lighting and color: soft bright daylight, natural neutral tones, restrained green foliage, realistic red safety equipment, open shadows, calm and trustworthy. Natural real materials, not a 3D rendering.
+Constraints: one photo only, no people, no readable lettering, no logos, no watermark, no hazard symbols, no barrels or invented PCB labels, no flames, no emergency scene, no graphic collage.

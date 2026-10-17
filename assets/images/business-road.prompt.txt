@@ -1,0 +1,8 @@
+Built-in image_gen / photorealistic-natural
+
+Use case: photorealistic-natural
+Asset type: decorative service-card photograph for a Japanese administrative scrivener office website, category 事業・道路 (business permits and road occupancy applications).
+Primary request: A believable understated editorial photograph of a quiet local road beside small businesses in suburban Japan. View from sidewalk height, modest two-storey business buildings with simple unbranded facades, a clean asphalt road with a subtle white edge line receding into the distance, a few restrained green trees. Human scale, not a city skyline, not an expressway. The road and a nearby business facade should remain recognizable in a small thumbnail.
+Composition: landscape 4:3. Keep the important road/building junction around the central two thirds so both a 6:5 card crop and a square thumbnail work. No huge empty sky. Natural perspective from a 40mm lens.
+Lighting and color: soft bright daylight, natural muted greens, warm off-white walls and neutral asphalt. Real textures and realistic ordinary Japanese street, calm and trustworthy, moderately bright shadows.
+Constraints: one photo only, no montage, no graphics, no people, no legible signage or lettering, no logos, no watermark, no artificial cinematic grading.

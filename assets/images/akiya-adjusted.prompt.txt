@@ -1,0 +1,8 @@
+Edited with the built-in image_gen tool. Converted to JPEG for the website.
+Original photograph: akiya.jpg (preserved unchanged).
+
+Use case: lighting-weather
+Asset type: subtly color-corrected property photograph for a Japanese administrative scrivener website.
+Input image 1: the edit target, an existing real photograph of a two-story vacant house. Edit this exact photograph only.
+Primary request: make the shadowed house facade and entrance slightly brighter and easier to see while retaining the original sunny-day atmosphere. Apply a restrained photographic tonal/color correction: gently lift shadows on the house and entrance, slightly lift midtones, retain highlight detail on the white shutters and roof, and gently neutralize the cool green-gray cast in the facade. Preserve the blue sky and natural earthy garden colors; keep the overall change subtle, natural, and believable.
+Critical invariants: maintain precisely the same photograph, same camera position, perspective, original portrait 3:4 composition, framing, house geometry, roof edges, windows, shutters, door, air conditioner, railings, shrubs, wires, neighboring structures, garden, paving, and every small texture. Keep all objects in their exact original positions. Do not crop, zoom, reconstruct, add, remove, straighten, repair, clean, renovate, or beautify any architectural or garden detail. Shadows must remain visibly present. No sky replacement, no scene relighting, no new sunlight or artificial lights. Only a modest photographic exposure/shadow and white-balance correction. Avoid HDR, halos, oversaturation, washed-out highlights, or a stylized finish. No text or watermark.

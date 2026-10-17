@@ -6,8 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>梅里行政書士事務所 | 千葉県佐倉市の農地・空き家・相続</title>
   <meta name="description" content="千葉県佐倉市の行政書士事務所。農地転用・農振除外、空家対策、相続手続きなど、農地・空き家・相続に関する許認可・届出・更新の申請をサポートします。">
-  <!-- 開発用: クライアント確認のため noindex を維持しています。本番インフラへ配置する前にこの1行を削除すること -->
-  <meta name="robots" content="noindex, nofollow">
 
   <!-- Favicon -->
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -368,6 +366,12 @@
       transform: skewX(-8deg);
     }
 
+    /* 狭い画面で語の途中で折り返さないよう、語句をひとまとまりで折り返す */
+    .hero-title .phrase,
+    .hero-lead .phrase {
+      display: inline-block;
+    }
+
     .hero-lead {
       font-size: clamp(15px, 1.6vw, 18px);
       line-height: 2;
@@ -460,134 +464,102 @@
 
     /* ================ SERVICES ================ */
     .services {
-      background: var(--cream);
+      background: #FCFCF9;
     }
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 56px;
     }
 
     .service-card {
-      --card-pad: 36px;
-      background: var(--white);
-      border-radius: 16px;
-      padding: 0 0 calc(var(--card-pad) - 8px);
-      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .service-head {
       position: relative;
-      overflow: hidden;
       display: flex;
-      flex-direction: column;
-    }
-
-    /* subgrid 対応ブラウザでは 写真/見出し/説明/リスト の行を横並びカード間で揃える */
-    @supports (grid-template-rows: subgrid) {
-      .service-card {
-        display: grid;
-        grid-template-rows: subgrid;
-        grid-row: span 4;
-        row-gap: 0;
-      }
-    }
-
-    /* 空き家の屋根と玄関が入る比率で揃え、写真ごとに注視点を調整する。 */
-    .service-photo {
-      aspect-ratio: 6 / 5;
-      margin-bottom: 22px;
+      align-items: center;
+      min-height: 108px;
+      padding: 16px 0;
+      margin-bottom: 16px;
       overflow: hidden;
-      position: relative;
-      background: var(--sage-100);
+    }
+
+    .service-photo {
+      position: absolute;
+      inset: 0;
+    }
+
+    .service-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #FCFCF9, rgba(252, 252, 249, .93) 40%, rgba(252, 252, 249, .24) 76%, transparent);
     }
 
     .service-photo img {
-      position: absolute;
-      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .service-photo--farmland img {
-      object-position: 50% 100%;
-      transform: scale(1.08);
-      transform-origin: 50% 100%;
-    }
-
-    .service-photo--vacant img { object-position: 50% 23%; }
+    .service-photo--farmland img { object-position: 50% 70%; }
+    .service-photo--vacant img { object-position: 50% 28%; }
     .service-photo--inheritance img { object-position: 50% 55%; }
-
-    .service-head {
-      padding: 0 var(--card-pad);
-      margin-bottom: 14px;
-    }
+    .service-photo--business img { object-position: 50% 55%; }
+    .service-photo--environment img { object-position: 50% 63%; }
 
     .service-title {
+      position: relative;
+      max-width: 72%;
       font-size: 24px;
       font-weight: 900;
-      letter-spacing: 0.04em;
-      line-height: 1.4;
-      color: var(--ink);
+      letter-spacing: 0.02em;
+      line-height: 1.45;
+      color: var(--sage-700);
     }
 
     .service-desc {
-      padding: 0 var(--card-pad);
-      font-size: 15px;
-      line-height: 1.9;
+      font-size: 16px;
+      line-height: 1.85;
       color: var(--ink-muted);
-      margin-bottom: 24px;
-      flex: 1;
-    }
-
-    .service-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .service-tag {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--sage-700);
-      background: var(--sage-50);
-      padding: 6px 14px;
-      border-radius: 999px;
+      margin: 0;
     }
 
     .service-list {
       list-style: none;
       padding: 0;
-      margin: 0 var(--card-pad);
-      border-top: 1px solid var(--border);
+      margin: 16px 0 0;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink);
     }
 
     .service-list li {
       position: relative;
-      padding: 12px 0 12px 22px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: 0.03em;
-      border-bottom: 1px solid var(--border);
-      line-height: 1.6;
+      padding-left: 18px;
     }
 
-    .service-list li:last-child { border-bottom: none; }
+    .service-list li + li {
+      margin-top: 6px;
+    }
 
     .service-list li::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 20px;
-      width: 10px;
-      height: 2px;
+      top: .875em;
+      width: 8px;
+      height: 1px;
       background: var(--sage-700);
+      transform: translateY(-50%);
     }
 
     /* ================ ABOUT (代表紹介) ================ */
     .about {
-      background: linear-gradient(180deg, var(--cream) 0%, var(--sage-50) 100%);
+      background: linear-gradient(180deg, #FCFCF9 0%, var(--sage-50) 100%);
       overflow: hidden;
     }
 
@@ -1075,16 +1047,8 @@
       .header-tel-num { display: none; }
 
       .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
+        column-gap: 32px;
       }
-      /* 3枚目が単独になるのを中央寄せに */
-      .services-grid > .service-card:nth-child(3) {
-        grid-column: 1 / -1;
-        max-width: 560px;
-        justify-self: center;
-      }
-
       .about-inner,
       .access-inner {
         grid-template-columns: 1fr;
@@ -1106,15 +1070,13 @@
 
       .services-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 28px;
       }
-      .services-grid > .service-card:nth-child(3) {
-        grid-column: auto;
-        max-width: none;
-        justify-self: stretch;
+      .service-head {
+        min-height: 64.8px;
+        padding: 12px 0;
       }
-      .service-card { --card-pad: 24px; }
-
+      .service-title { font-size: 22px; }
       .hero {
         padding: 148px 0 72px;
         min-height: auto;
@@ -1165,7 +1127,6 @@
       .header-inner { height: 68px; }
       .hero { padding: 136px 0 64px; }
       .hero-title { line-height: 1.3; }
-      .service-card { --card-pad: 20px; }
       .contact-phone-number { font-size: 26px; }
     }
   </style>
@@ -1182,7 +1143,7 @@
       </a>
 
       <nav class="nav-desktop" aria-label="メインナビゲーション">
-        <a href="#services">業務内容</a>
+        <a href="#services">業務案内</a>
         <a href="#about">代表紹介</a>
         <a href="#access">アクセス</a>
         <a class="header-tel" href="tel:08050327569" aria-label="電話をかける">
@@ -1203,7 +1164,7 @@
     </div>
 
     <nav class="header-tabs" aria-label="ページ内メニュー">
-      <a href="#services">業務内容</a>
+      <a href="#services">業務案内</a>
       <a href="#about">代表紹介</a>
       <a href="#access">アクセス</a>
     </nav>
@@ -1214,12 +1175,12 @@
     <div class="hero-inner">
       <span class="hero-eyebrow reveal">千葉県佐倉市の行政書士事務所</span>
       <h1 class="hero-title reveal">
-        <span class="accent">農地・空き家</span>の相談。<br>
-        <span class="accent">許認可・届出・更新</span>の申請。
+        <span class="accent">農地・空き家・相続</span>の<span class="phrase">ご相談。</span><br>
+        <span class="accent">事業・道路・消防</span>の<span class="phrase">手続き。</span>
       </h1>
       <p class="hero-lead reveal">
-        農地法、農振除外、空家対策、相続手続き ——<br>
-        役所への申請や複雑な書類作成を、身近な専門家としてサポートします。
+        <span class="phrase">許認可・届出・更新等、</span><span class="phrase">役所への手続きを</span><span class="phrase">お引き受けします。</span><br>
+        <span class="phrase">遺言書等、</span><span class="phrase">複雑な書類作成も</span><span class="phrase">身近な専門家として</span><span class="phrase">サポートします。</span>
       </p>
       <div class="hero-actions reveal">
         <a href="#contact" class="btn btn-primary">ご相談はこちら</a>
@@ -1232,7 +1193,7 @@
   <section class="services" id="services">
     <div class="container">
       <div class="section-head reveal">
-        <h2 class="section-title">業務内容</h2>
+        <h2 class="section-title">業務案内</h2>
         <p class="section-lead">
           土地や建物の状況、ご家族の事情を伺い、必要な手続きと進め方をご案内します。
         </p>
@@ -1241,59 +1202,104 @@
       <div class="services-grid">
         <!-- Service 1: 農地 -->
         <article class="service-card reveal">
-          <div class="service-photo service-photo--farmland">
-            <img src="assets/images/nouchi.jpg" alt="木々に囲まれた農地" width="1477" height="1108" loading="lazy" decoding="async">
-          </div>
           <div class="service-head">
+            <div class="service-photo service-photo--farmland" aria-hidden="true">
+              <img src="assets/images/nouchi.jpg" alt="" width="1477" height="1108" loading="lazy" decoding="async">
+            </div>
             <h3 class="service-title">農地</h3>
           </div>
-          <p class="service-desc">
-            農地法に基づく各種申請から、農業振興地域の除外、地域計画区域内の農地に関するご相談まで対応します。
-          </p>
-          <ul class="service-list">
-            <li>農地法第3条・4条・5条 申請</li>
-            <li>農業振興地域整備計画の変更(農振除外)</li>
-            <li>地域計画の区域内農地の相談</li>
-          </ul>
+          <div class="service-body">
+            <p class="service-desc">
+              農地を売る・貸す・別の用途に使うなど、土地の活用に必要な手続きをお手伝いします。
+            </p>
+            <ul class="service-list">
+              <li>農地法第3条・4条・5条 申請</li>
+              <li>農業振興地域整備計画の変更(農振除外)</li>
+              <li>地域計画の区域内農地の相談</li>
+            </ul>
+          </div>
         </article>
 
         <!-- Service 2: 空家・空き地 -->
         <article class="service-card reveal">
-          <div class="service-photo service-photo--vacant">
-            <img src="assets/images/akiya.jpg" alt="庭のある二階建ての空き家" width="1108" height="1477" loading="lazy" decoding="async">
-          </div>
           <div class="service-head">
+            <div class="service-photo service-photo--vacant" aria-hidden="true">
+              <img src="assets/images/akiya-adjusted.jpg" alt="" width="1087" height="1447" loading="lazy" decoding="async">
+            </div>
             <h3 class="service-title">空家・空き地</h3>
           </div>
-          <p class="service-desc">
-            空家等対策や相続土地国庫帰属制度の申請、空き家バンクの登録支援など、
-            地域の空家・空き地問題に幅広く対応します。
-          </p>
-          <ul class="service-list">
-            <li>空家等対策計画に関する届出</li>
-            <li>相続土地国庫帰属制度</li>
-            <li>特定空家対策</li>
-            <li>空き家バンク登録</li>
-          </ul>
+          <div class="service-body">
+            <p class="service-desc">
+              使っていない家や土地の管理・活用、手放す際の手続きについてご相談いただけます。
+            </p>
+            <ul class="service-list">
+              <li>空家等対策計画に関する届出</li>
+              <li>相続土地国庫帰属制度</li>
+              <li>特定空家対策</li>
+              <li>空き家バンク登録</li>
+            </ul>
+          </div>
         </article>
 
         <!-- Service 3: 相続 -->
         <article class="service-card reveal">
-          <div class="service-photo service-photo--inheritance">
-            <img src="assets/images/souzoku.jpg" alt="家の模型と書類、鍵を並べた相続手続きのイメージ" width="1448" height="1086" loading="lazy" decoding="async">
-          </div>
           <div class="service-head">
+            <div class="service-photo service-photo--inheritance" aria-hidden="true">
+              <img src="assets/images/souzoku.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async">
+            </div>
             <h3 class="service-title">相続</h3>
           </div>
-          <p class="service-desc">
-            相続人調査、遺産分割協議書の作成、遺言書の起案まで、土地を含む相続案件を中心にサポート。
-            将来のトラブルを未然に防ぎます。
-          </p>
-          <ul class="service-list">
-            <li>遺産分割</li>
-            <li>遺言書作成</li>
-            <li>相続人調査</li>
-          </ul>
+          <div class="service-body">
+            <p class="service-desc">
+              土地や建物を受け継ぐ際の手続きや、ご家族に財産を残すための準備をお手伝いします。
+            </p>
+            <ul class="service-list">
+              <li>遺産分割</li>
+              <li>遺言書作成</li>
+              <li>相続人調査</li>
+            </ul>
+          </div>
+        </article>
+        <!-- Service 4: 事業・道路 -->
+        <article class="service-card reveal">
+          <div class="service-head">
+            <div class="service-photo service-photo--business" aria-hidden="true">
+              <img src="assets/images/business-road.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async">
+            </div>
+            <h3 class="service-title">事業・道路</h3>
+          </div>
+          <div class="service-body">
+            <p class="service-desc">
+              事業の開始・継続や、道路の一部を使用する際に必要な手続きをお手伝いします。
+            </p>
+            <ul class="service-list">
+              <li>事業に関する許認可申請</li>
+              <li>道路占用許可申請</li>
+              <li>宅地建物取引業免許の更新</li>
+              <li>建設業許可の更新</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Service 5: 消防・環境 -->
+        <article class="service-card reveal">
+          <div class="service-head">
+            <div class="service-photo service-photo--environment" aria-hidden="true">
+              <img src="assets/images/fire-environment.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async">
+            </div>
+            <h3 class="service-title">消防・環境</h3>
+          </div>
+          <div class="service-body">
+            <p class="service-desc">
+              店舗・事業所の安全管理や、保管している廃棄物に関する届出をお手伝いします。
+            </p>
+            <ul class="service-list">
+              <li>防火対象物使用開始届</li>
+              <li>防火管理者選任・解任届</li>
+              <li>消防計画作成・変更届</li>
+              <li>PCB廃棄物に関する届出</li>
+            </ul>
+          </div>
         </article>
       </div>
     </div>
@@ -1483,7 +1489,7 @@
         <div>
           <div class="footer-col-title">メニュー</div>
           <ul class="footer-links">
-            <li><a href="#services">業務内容</a></li>
+            <li><a href="#services">業務案内</a></li>
             <li><a href="#about">代表紹介</a></li>
             <li><a href="#access">アクセス</a></li>
             <li><a href="#contact">お問い合わせ</a></li>
