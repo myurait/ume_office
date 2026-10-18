@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>梅里行政書士事務所 | 千葉県佐倉市の農地・空き家・相続</title>
+  <meta name="description" content="千葉県佐倉市の行政書士事務所。農地転用・農振除外、空家対策、相続手続きなど、農地・空き家・相続に関する許認可・届出・更新の申請をサポートします。">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+
+  <!-- OGP -->
+  <meta property="og:site_name" content="梅里行政書士事務所">
+  <meta property="og:title" content="梅里行政書士事務所 | 千葉県佐倉市の農地・空き家・相続">
+  <meta property="og:description" content="千葉県佐倉市の行政書士事務所。農地転用・農振除外、空家対策、相続手続きなど、農地・空き家・相続に関する許認可・届出・更新の申請をサポートします。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <!-- 公開URLは仮設定。本番公開時にドメインを確認すること。 -->
+  <meta property="og:url" content="https://umesato-yuki.com/">
+  <meta property="og:image" content="https://umesato-yuki.com/assets/images/ogp.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="田園風景を背景に、梅里行政書士事務所の名称と農地・空き家・相続の業務分野を表示">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://umesato-yuki.com/assets/images/ogp.jpg">
+  <meta name="twitter:image:alt" content="田園風景を背景に、梅里行政書士事務所の名称と農地・空き家・相続の業務分野を表示">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Green palette (based on #2a6e20) */
+      --sage-50:  #EEF5EA;
+      --sage-100: #D6E7CE;
+      --sage-200: #ACCEA0;
+      --sage-300: #82B571;
+      --sage-500: #3E8A2D;
+      --sage-600: #327325;
+      --sage-700: #2A6E20;
+      --sage-800: #1E5117;
+      --sage-900: #0F2A0B;
+
+      /* Earth accents */
+      --terracotta: #C8734A;
+      --terracotta-dark: #A85A34;
+      --soft-blue: #7C9CBF;
+
+      /* Neutrals */
+      --cream: #FAF7F1;
+      --cream-dark: #F0EBDF;
+      --white: #FFFFFF;
+      --ink: #2A3327;
+      --ink-muted: #5C6B57;
+      --border: #DAD3C4;
+
+      /* Layout */
+      --container: 1200px;
+      --radius: 4px;
+      --shadow-sm: 0 2px 8px rgba(30, 40, 20, 0.06);
+      --shadow-md: 0 8px 24px rgba(30, 40, 20, 0.08);
+      --shadow-lg: 0 20px 60px rgba(30, 40, 20, 0.12);
+
+      --font-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      --font-en: 'Cormorant Garamond', 'Noto Serif JP', serif;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: var(--font-jp);
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.75;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ================ HEADER ================ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--sage-600);
+    }
+
+    .brand-jp {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .nav-desktop {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .nav-desktop a:not(.header-cta):not(.header-tel) {
+      position: relative;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      transition: color 0.2s ease;
+      padding: 4px 0;
+    }
+
+    .nav-desktop a:not(.header-cta):not(.header-tel)::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      background: var(--sage-500);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-desktop a:not(.header-cta):not(.header-tel):hover { color: var(--sage-600); }
+    .nav-desktop a:not(.header-cta):not(.header-tel):hover::after { transform: scaleX(1); transform-origin: left; }
+
+    .header-cta {
+      background: var(--sage-700);
+      color: var(--white);
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(42, 110, 32, 0.20);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .header-cta:hover {
+      background: var(--sage-800);
+      transform: translateY(-1px);
+    }
+
+    .header-tel {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--sage-800);
+    }
+
+    .header-tel svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .header-actions {
+      display: none;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-tel-mobile {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--sage-700);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-tel-mobile svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .header-mail-mobile {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--sage-700);
+      border: 1.5px solid var(--sage-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-mail-mobile svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* SP: スティッキーヘッダー直下のタブ風メニュー */
+    .header-tabs {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .header-tabs a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 4px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--sage-700);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    .header-tabs a + a {
+      border-left: 1px solid var(--border);
+    }
+
+    /* ================ HERO ================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      overflow: hidden;
+      /* 田畑と奥へ続く畦道を残し、文字側に明るいベールを重ねる。 */
+      background:
+        linear-gradient(90deg, rgba(250, 247, 241, 0.96) 0%, rgba(250, 247, 241, 0.87) 42%, rgba(250, 247, 241, 0.42) 74%, rgba(250, 247, 241, 0.12) 100%),
+        url('assets/images/mv_bg.jpg') 62% 56% / cover no-repeat;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 32px;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--sage-600);
+      margin-bottom: 32px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 48px;
+      height: 1px;
+      background: var(--sage-600);
+    }
+
+    .hero-title {
+      font-size: clamp(34px, 5.6vw, 72px);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin-bottom: 32px;
+    }
+
+    .hero-title .accent {
+      display: inline-block;
+      position: relative;
+      color: var(--sage-700);
+    }
+
+    .hero-title .accent::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 6px;
+      height: 14px;
+      background: rgba(200, 115, 74, 0.28);
+      z-index: -1;
+      transform: skewX(-8deg);
+    }
+
+    /* 狭い画面で語の途中で折り返さないよう、語句をひとまとまりで折り返す */
+    .hero-title .phrase,
+    .hero-lead .phrase {
+      display: inline-block;
+    }
+
+    .hero-lead {
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height: 2;
+      max-width: 620px;
+      color: var(--ink-muted);
+      margin-bottom: 48px;
+      font-weight: 500;
+    }
+
+    /* 主要導線(ボタン)と副導線(テキストリンク)を縦に並べて役割を分ける */
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 36px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--sage-700);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(42, 110, 32, 0.24);
+    }
+    .btn-primary:hover {
+      background: var(--sage-800);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(42, 110, 32, 0.30);
+    }
+
+    .hero-actions .btn-primary {
+      padding: 22px 56px;
+      font-size: 18px;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--sage-700);
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--sage-300);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .hero-link:hover {
+      color: var(--sage-800);
+      border-color: var(--sage-800);
+    }
+
+    /* ================ COMMON SECTION ================ */
+    section {
+      padding: 88px 0;
+      position: relative;
+    }
+
+    .section-head {
+      margin-bottom: 48px;
+      max-width: 720px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4.5vw, 56px);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .section-lead {
+      font-size: 16px;
+      line-height: 2;
+      color: var(--ink-muted);
+    }
+
+    /* ================ SERVICES ================ */
+    .services {
+      background: #FCFCF9;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 56px;
+    }
+
+    .service-card {
+      min-width: 0;
+    }
+
+    /* PC・タブレットでは常に開いた状態で表示し、見出しは押せない */
+    .service-toggle {
+      display: block;
+      list-style: none;
+      cursor: default;
+    }
+    .service-toggle::-webkit-details-marker { display: none; }
+
+    .service-head {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 108px;
+      padding: 16px 0;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .service-photo {
+      position: absolute;
+      inset: 0;
+    }
+
+    .service-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #FCFCF9, rgba(252, 252, 249, .93) 40%, rgba(252, 252, 249, .24) 76%, transparent);
+    }
+
+    .service-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .service-photo--farmland img { object-position: 50% 70%; }
+    .service-photo--vacant img { object-position: 50% 28%; }
+    .service-photo--inheritance img { object-position: 50% 55%; }
+    .service-photo--business img { object-position: 50% 55%; }
+    .service-photo--environment img { object-position: 50% 63%; }
+
+    .service-title {
+      position: relative;
+      max-width: 72%;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.45;
+      color: var(--sage-700);
+    }
+
+    .service-desc {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .service-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    .service-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .service-list li + li {
+      margin-top: 6px;
+    }
+
+    .service-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: .875em;
+      width: 8px;
+      height: 1px;
+      background: var(--sage-700);
+      transform: translateY(-50%);
+    }
+
+    /* ================ ABOUT (代表紹介) ================ */
+    .about {
+      background: linear-gradient(180deg, #FCFCF9 0%, var(--sage-50) 100%);
+      overflow: hidden;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      width: 100%;
+    }
+
+    .about-photo {
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
+      background: var(--sage-100);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* 空の余白を抑え、顔が上から約1/3に収まる上半身の構図にする。 */
+    .about-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 60% 100%;
+      transform: scale(1.22);
+      transform-origin: 60% 100%;
+    }
+
+    .about-visual::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      right: 20px;
+      bottom: 20px;
+      border: 1.5px solid var(--sage-500);
+      border-radius: 8px;
+      z-index: -1;
+    }
+
+    .about-name {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin: 24px 0 40px;
+    }
+
+    .about-name .name-jp {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .about-message {
+      font-size: 16px;
+      line-height: 2.1;
+      color: var(--ink-muted);
+      margin-bottom: 40px;
+    }
+
+    .about-message p + p { margin-top: 20px; }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 32px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .about-fact {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .about-fact dt {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--sage-600);
+      font-weight: 700;
+    }
+
+    .about-fact dd {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ================ ACCESS ================ */
+    .access {
+      background: var(--white);
+      padding-bottom: 112px;
+    }
+
+    .access-inner {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      gap: 64px;
+      align-items: stretch;
+    }
+
+    .access-map {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      align-self: center;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--sage-100);
+      position: relative;
+      box-shadow: var(--shadow-md);
+    }
+
+    .access-map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .access-map-link {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: var(--white);
+      color: var(--sage-800);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .access-map-link:hover {
+      background: var(--sage-700);
+      color: var(--white);
+      border-color: var(--sage-700);
+    }
+
+    .access-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .access-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .access-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 24px;
+      padding-bottom: 28px;
+    }
+
+    .access-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .access-label .label-jp {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sage-800);
+    }
+
+    .access-value {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .access-value a {
+      border-bottom: 1px solid var(--sage-300);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .access-value a:hover {
+      color: var(--sage-600);
+      border-color: var(--sage-600);
+    }
+
+    /* ================ CONTACT ================ */
+    .contact {
+      background: linear-gradient(180deg, var(--sage-50) 0%, var(--sage-100) 100%);
+      padding-top: 112px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact::before,
+    .contact::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .contact::before {
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle at center, rgba(200, 115, 74, 0.14), transparent 60%);
+    }
+
+    .contact::after {
+      bottom: -80px;
+      left: -80px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle at center, rgba(62, 138, 45, 0.18), transparent 60%);
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 4fr 6fr;
+      gap: 56px;
+    }
+
+    .contact-intro .section-lead {
+      margin-bottom: 40px;
+    }
+
+    .contact-phone {
+      padding: 32px;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-phone-label {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--sage-600);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .contact-phone-number {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--sage-800);
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      display: inline-block;
+    }
+
+    .contact-form {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-form-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      margin-bottom: 24px;
+    }
+
+    .form-row:last-of-type { margin-bottom: 0; }
+
+    .form-row.two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    label.field-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .required {
+      background: var(--terracotta);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .required > span {
+      display: inline-block;
+      transform: translate(-0.5px, -0.5px);
+    }
+
+    .field-input,
+    .field-textarea,
+    .field-select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--cream);
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input,
+    .field-textarea {
+      padding: 12px 14px;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus,
+    .field-select:focus {
+      outline: none;
+      border-color: var(--sage-500);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(62, 138, 45, 0.14);
+    }
+
+    .field-textarea {
+      min-height: 160px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .field-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%235C6B57' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 44px;
+    }
+
+    .form-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+    .form-consent input { margin-top: 4px; accent-color: var(--sage-600); }
+
+    .form-submit {
+      width: 100%;
+      background: var(--sage-700);
+      color: var(--white);
+      padding: 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 32px;
+      box-shadow: 0 8px 20px rgba(42, 110, 32, 0.24);
+    }
+
+    .form-submit:hover {
+      background: var(--sage-800);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(42, 110, 32, 0.32);
+    }
+
+    /* ================ FOOTER ================ */
+    .site-footer {
+      background: var(--sage-900);
+      color: var(--sage-100);
+      padding: 80px 0 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand-sub {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--sage-300);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .footer-brand-jp {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 20px;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-address {
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--sage-200);
+    }
+
+    .footer-address a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.3);
+    }
+    .footer-address a:hover { text-decoration-color: currentColor; }
+
+    .footer-col-title {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--sage-300);
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--sage-100);
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 32px;
+      font-size: 12px;
+      color: var(--sage-300);
+      letter-spacing: 0.05em;
+    }
+
+    /* ================ ANIMATIONS ================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes service-open {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .service-card[open] .service-body { animation: none; }
+    }
+
+    /* ================ RESPONSIVE ================ */
+    @media (max-width: 1080px) {
+      .nav-desktop { gap: 24px; }
+      /* タブレット帯は電話番号をアイコンのみに */
+      .header-tel-num { display: none; }
+
+      .services-grid {
+        column-gap: 32px;
+      }
+      .about-inner,
+      .access-inner {
+        grid-template-columns: 1fr;
+        gap: 56px;
+      }
+      .about-visual { max-width: 480px; margin: 0 auto; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    @media (max-width: 720px) {
+      section { padding: 64px 0; }
+      .container, .header-inner, .hero-inner { padding: 0 20px; }
+      .nav-desktop { display: none; }
+      .header-actions { display: flex; }
+      .header-tabs { display: grid; }
+      html { scroll-padding-top: 128px; }
+
+      .section-head { margin-bottom: 36px; }
+
+      /* SP は業務名だけを並べ、押すと説明文と掲載項目が開く */
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+        border-top: 1px solid var(--border);
+      }
+      .service-card { border-bottom: 1px solid var(--border); }
+      .service-toggle { cursor: pointer; }
+      .service-head {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr) 20px;
+        gap: 14px;
+        min-height: 0;
+        padding: 10px 0;
+        margin: 0;
+        overflow: visible;
+      }
+      .service-head::after {
+        content: '';
+        width: 20px;
+        height: 20px;
+        background:
+          linear-gradient(var(--sage-700), var(--sage-700)) center / 14px 2px no-repeat,
+          linear-gradient(var(--sage-700), var(--sage-700)) center / 2px 14px no-repeat;
+      }
+      .service-card[open] .service-head::after {
+        background: linear-gradient(var(--sage-700), var(--sage-700)) center / 14px 2px no-repeat;
+      }
+      .service-photo {
+        position: relative;
+        inset: auto;
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .service-photo::after { display: none; }
+      .service-title {
+        max-width: none;
+        font-size: 19px;
+      }
+      .service-body { padding: 0 0 16px; }
+      .service-card[open] .service-body { animation: service-open .22s ease-out; }
+      .service-desc {
+        margin: 0 0 10px;
+        padding-left: 19px;
+        font-size: 13px;
+        line-height: 1.75;
+      }
+      .service-list {
+        margin: 0;
+        padding: 12px 14px 12px 16px;
+        background: var(--sage-50);
+        border-left: 3px solid var(--sage-700);
+        border-radius: 0 8px 8px 0;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .hero {
+        padding: 148px 0 72px;
+        min-height: auto;
+        background-image:
+          linear-gradient(180deg, rgba(250, 247, 241, 0.94) 0%, rgba(250, 247, 241, 0.86) 55%, rgba(250, 247, 241, 0.40) 100%),
+          url('assets/images/mv_bg.jpg');
+        background-position: center, 62% 48%;
+      }
+      .hero-eyebrow { margin-bottom: 24px; letter-spacing: 0.2em; }
+      .hero-title { margin-bottom: 24px; letter-spacing: 0; }
+      .hero-lead { margin-bottom: 32px; }
+      .hero-actions { gap: 20px; }
+      .hero-actions .btn-primary { padding: 18px 44px; font-size: 16px; }
+      .hero-link { display: none; }
+
+      .about-visual { padding-left: 20px; }
+      .about-visual::before { left: 0; }
+      .about-name { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .about-name .name-jp { font-size: 26px; }
+      .about-facts { grid-template-columns: 1fr; gap: 16px; }
+
+      .contact { padding-top: 80px; }
+      .contact-form { padding: 28px 20px; }
+      .form-row.two-col { grid-template-columns: 1fr; }
+      .contact-phone { padding: 24px; }
+      .contact-phone-number { font-size: 30px; }
+
+      .access { padding-bottom: 80px; }
+      .access-map { aspect-ratio: 16 / 12; }
+      .access-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .container, .header-inner, .hero-inner { padding: 0 16px; }
+      .header-inner { height: 68px; }
+      .hero { padding: 136px 0 64px; }
+      .hero-title { line-height: 1.3; }
+      .contact-phone-number { font-size: 26px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============= HEADER ============= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="梅里行政書士事務所">
+        <span class="brand-sub">千葉県佐倉市 | 農地・空き家・相続</span>
+        <span class="brand-jp">梅里行政書士事務所</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <a href="#services">業務案内</a>
+        <a href="#about">代表紹介</a>
+        <a href="#access">アクセス</a>
+        <a class="header-tel" href="tel:08050327569" aria-label="電話をかける">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="header-tel-num">080-5032-7569</span>
+        </a>
+        <a href="#contact" class="header-cta">お問い合わせ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-mail-mobile" href="#contact-form" aria-label="お問い合わせフォームへ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+        <a class="header-tel-mobile" href="tel:08050327569" aria-label="電話をかける">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <nav class="header-tabs" aria-label="ページ内メニュー">
+      <a href="#services">業務案内</a>
+      <a href="#about">代表紹介</a>
+      <a href="#access">アクセス</a>
+    </nav>
+  </header>
+
+  <!-- ============= HERO ============= -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-eyebrow reveal">千葉県佐倉市の行政書士事務所</span>
+      <h1 class="hero-title reveal">
+        <span class="accent">農地・空き家・相続</span>の<span class="phrase">ご相談。</span><br>
+        <span class="accent">事業・道路・消防</span>の<span class="phrase">手続き。</span>
+      </h1>
+      <p class="hero-lead reveal">
+        <span class="phrase">許認可・届出・更新等、</span><span class="phrase">役所への手続きを</span><span class="phrase">お引き受けします。</span><br>
+        <span class="phrase">遺言書等、</span><span class="phrase">複雑な書類作成も</span><span class="phrase">身近な専門家として</span><span class="phrase">サポートします。</span>
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#contact" class="btn btn-primary">ご相談はこちら</a>
+        <a href="#services" class="hero-link">サービスを見る→</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= SERVICES ============= -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">業務案内</h2>
+        <p class="section-lead">
+          土地や建物の状況、ご家族の事情を伺い、必要な手続きと進め方をご案内します。
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1: 農地 -->
+        <details class="service-card reveal" open>
+          <summary class="service-toggle"><div class="service-head">
+            <div class="service-photo service-photo--farmland" aria-hidden="true">
+              <img src="assets/images/nouchi.jpg" alt="" width="1477" height="1108" loading="lazy" decoding="async">
+            </div>
+            <h3 class="service-title">農地</h3>
+          </div></summary>
+          <div class="service-body">
+            <p class="service-desc">
+              農地を売る・貸す・別の用途に使うなど、土地の活用に必要な手続きをお手伝いします。
+            </p>
+            <ul class="service-list">
+              <li>農地法第3条・4条・5条 申請</li>
+              <li>農業振興地域整備計画の変更(農振除外)</li>
+              <li>地域計画の区域内農地の相談</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Service 2: 空家・空き地 -->
+        <details class="service-card reveal" open>
+          <summary class="service-toggle"><div class="service-head">
+            <div class="service-photo service-photo--vacant" aria-hidden="true">
+              <img src="assets/images/akiya-adjusted.jpg" alt="" width="1087" height="1447" loading="lazy" decoding="async">
+            </div>
+            <h3 class="service-title">空家・空き地</h3>
+          </div></summary>
+          <div class="service-body">
+            <p class="service-desc">
+              使っていない家や土地の管理・活用、手放す際の手続きについてご相談いただけます。
+            </p>
+            <ul class="service-list">
+              <li>空家等対策計画に関する届出</li>
+              <li>相続土地国庫帰属制度</li>
+              <li>特定空家対策</li>
+              <li>空き家バンク登録</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Service 3: 相続 -->
+        <details class="service-card reveal" open>
+          <summary class="service-toggle"><div class="service-head">
+            <div class="service-photo service-photo--inheritance" aria-hidden="true">
+              <img src="assets/images/souzoku.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async">
+            </div>
+            <h3 class="service-title">相続</h3>
+          </div></summary>
+          <div class="service-body">
+            <p class="service-desc">
+              土地や建物を受け継ぐ際の手続きや、ご家族に財産を残すための準備をお手伝いします。
+            </p>
+            <ul class="service-list">
+              <li>遺産分割</li>
+              <li>遺言書作成</li>
+              <li>相続人調査</li>
+            </ul>
+          </div>
+        </details>
+        <!-- Service 4: 事業・道路 -->
+        <details class="service-card reveal" open>
+          <summary class="service-toggle"><div class="service-head">
+            <div class="service-photo service-photo--business" aria-hidden="true">
+              <img src="assets/images/business-road.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async">
+            </div>
+            <h3 class="service-title">事業・道路</h3>
+          </div></summary>
+          <div class="service-body">
+            <p class="service-desc">
+              事業の開始・継続や、道路の一部を使用する際に必要な手続きをお手伝いします。
+            </p>
+            <ul class="service-list">
+              <li>事業に関する許認可申請</li>
+              <li>道路占用許可申請</li>
+              <li>宅地建物取引業免許の更新</li>
+              <li>建設業許可の更新</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Service 5: 消防・環境 -->
+        <details class="service-card reveal" open>
+          <summary class="service-toggle"><div class="service-head">
+            <div class="service-photo service-photo--environment" aria-hidden="true">
+              <img src="assets/images/fire-environment.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async">
+            </div>
+            <h3 class="service-title">消防・環境</h3>
+          </div></summary>
+          <div class="service-body">
+            <p class="service-desc">
+              店舗・事業所の安全管理や、保管している廃棄物に関する届出をお手伝いします。
+            </p>
+            <ul class="service-list">
+              <li>防火対象物使用開始届</li>
+              <li>防火管理者選任・解任届</li>
+              <li>消防計画作成・変更届</li>
+              <li>PCB廃棄物に関する届出</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= ABOUT ============= -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-visual reveal">
+          <div class="about-photo">
+            <img src="assets/images/daihyo.jpg" alt="梅里行政書士事務所 代表の梅里勇輝" width="1024" height="1535" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="about-text reveal">
+          <h2 class="section-title">代表紹介</h2>
+
+          <div class="about-name">
+            <span class="name-jp">梅里 勇輝</span>
+          </div>
+
+          <div class="about-message">
+            <p>
+              代表の梅里勇輝です。千葉県佐倉市を拠点に、
+              農地・空き家・相続に関する行政書士業務を専門に取り扱っております。
+            </p>
+            <p>
+              農地転用・農振除外、空家等対策、相続土地国庫帰属制度、遺産分割・遺言 ——
+              地主さま・個人のお客さまが抱える許認可・届出・更新の申請を、
+              一つひとつ丁寧にお手伝いいたします。
+            </p>
+          </div>
+
+          <dl class="about-facts">
+            <div class="about-fact">
+              <dt>登録番号</dt>
+              <dd>行政書士(登録番号 第25105399号)</dd>
+            </div>
+            <div class="about-fact">
+              <dt>所属</dt>
+              <dd>千葉県行政書士会 所属</dd>
+            </div>
+            <div class="about-fact">
+              <dt>専門分野</dt>
+              <dd>農地・空き家・相続</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= ACCESS ============= -->
+  <section class="access" id="access">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">アクセス</h2>
+        <p class="section-lead">
+          ご来所の際は、事前にお電話またはお問い合わせフォームよりご連絡ください。
+        </p>
+      </div>
+
+      <div class="access-inner">
+        <div class="access-map reveal">
+          <!-- 実運用時: Googleマップの[共有]→[地図を埋め込む]から取得できる https://www.google.com/maps/embed?pb=... 形式のURLに差し替えてください。 -->
+          <iframe
+            title="事務所の地図"
+            src="https://maps.google.com/maps?q=%E5%8D%83%E8%91%89%E7%9C%8C%E4%BD%90%E5%80%89%E5%B8%82%E6%9C%AC%E7%94%BA91%E7%95%AA%E5%9C%B09&z=16&output=embed"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a class="access-map-link"
+             href="https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E8%91%89%E7%9C%8C%E4%BD%90%E5%80%89%E5%B8%82%E6%9C%AC%E7%94%BA91%E7%95%AA%E5%9C%B09"
+             target="_blank"
+             rel="noopener noreferrer">Googleマップで開く</a>
+        </div>
+
+        <div class="access-info reveal">
+          <div class="access-list">
+            <div class="access-item">
+              <div class="access-label">
+                <span class="label-jp">所在地</span>
+              </div>
+              <div class="access-value">
+                〒285-0037<br>
+                千葉県佐倉市本町９１番地９
+              </div>
+            </div>
+            <div class="access-item">
+              <div class="access-label">
+                <span class="label-jp">電話番号</span>
+              </div>
+              <div class="access-value">
+                <a href="tel:08050327569">080-5032-7569</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= CONTACT ============= -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-intro reveal">
+          <h2 class="section-title">お問い合わせ</h2>
+          <p class="section-lead">
+            お電話または下記フォームからお気軽にご連絡ください。
+          </p>
+
+          <div class="contact-phone">
+            <div class="contact-phone-label">お電話でのご相談</div>
+            <a class="contact-phone-number" href="tel:08050327569">080-5032-7569</a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" action="#" method="post" novalidate>
+          <h3 class="contact-form-title">フォームでのご相談</h3>
+          <div class="form-row two-col">
+            <div>
+              <label class="field-label" for="name">お名前 <span class="required"><span>必須</span></span></label>
+              <input class="field-input" type="text" id="name" name="name" required autocomplete="name">
+            </div>
+            <div>
+              <label class="field-label" for="furigana">ふりがな</label>
+              <input class="field-input" type="text" id="furigana" name="furigana" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div>
+              <label class="field-label" for="tel">電話番号 <span class="required"><span>必須</span></span></label>
+              <input class="field-input" type="tel" id="tel" name="tel" required autocomplete="tel">
+            </div>
+            <div>
+              <label class="field-label" for="email">メールアドレス</label>
+              <input class="field-input" type="email" id="email" name="email" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label" for="topic">ご相談内容の種類 <span class="required"><span>必須</span></span></label>
+            <select class="field-select" id="topic" name="topic" required>
+              <option value="">選択してください</option>
+              <option value="farmland">農地(農地法・農振除外・地域計画)</option>
+              <option value="vacant">空家・空き地(空家対策・国庫帰属・空き家バンク)</option>
+              <option value="inheritance">相続(遺産分割・遺言・相続人調査)</option>
+              <option value="other">その他 / まずは相談したい</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label" for="message">ご相談内容 <span class="required"><span>必須</span></span></label>
+            <textarea class="field-textarea" id="message" name="message" required placeholder="ご相談内容をお書きください。例）親から相続した農地を宅地にしたいが、手続きが分からないので相談したい。"></textarea>
+          </div>
+
+          <label class="form-consent">
+            <input type="checkbox" name="consent" required>
+            <span>個人情報の取り扱いに同意のうえ、送信します。ご記入いただいた内容は、ご相談への回答のためだけに使用いたします。</span>
+          </label>
+
+          <button type="submit" class="form-submit">
+            送信する
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= FOOTER ============= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="footer-brand-sub">千葉県佐倉市 | 農地・空き家・相続</div>
+          <div class="footer-brand-jp">梅里行政書士事務所</div>
+          <address class="footer-address">
+            〒285-0037<br>
+            千葉県佐倉市本町９１番地９<br>
+            TEL: <a href="tel:08050327569">080-5032-7569</a>
+          </address>
+        </div>
+
+        <div>
+          <div class="footer-col-title">メニュー</div>
+          <ul class="footer-links">
+            <li><a href="#services">業務案内</a></li>
+            <li><a href="#about">代表紹介</a></li>
+            <li><a href="#access">アクセス</a></li>
+            <li><a href="#contact">お問い合わせ</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 梅里行政書士事務所</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Header scroll state =====
+    const header = document.getElementById('siteHeader');
+    const onScroll = () => {
+      if (window.scrollY > 20) header.classList.add('is-scrolled');
+      else header.classList.remove('is-scrolled');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // ===== Reveal on scroll =====
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealItems.forEach((el) => io.observe(el));
+    } else {
+      revealItems.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // ===== Service cards: SP は閉じて並べ、PC・タブレットは常に開く =====
+    const spCards = window.matchMedia('(max-width: 720px)');
+    const serviceCards = document.querySelectorAll('.service-card');
+    const syncServiceCards = () => {
+      serviceCards.forEach((card) => { card.open = !spCards.matches; });
+    };
+    syncServiceCards();
+    spCards.addEventListener('change', syncServiceCards);
+    document.querySelectorAll('.service-toggle').forEach((toggle) => {
+      toggle.addEventListener('click', (e) => {
+        if (!spCards.matches) e.preventDefault();
+      });
+    });
+
+    // ===== Auto year =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== Prevent submit (demo) =====
+    document.querySelector('.contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('送信フォームはデモです。実運用時にはフォーム送信サービスを設定してください。');
+    });
+  </script>
+</body>
+</html>
