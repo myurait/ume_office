@@ -961,6 +961,35 @@
       box-shadow: 0 12px 28px rgba(42, 110, 32, 0.32);
     }
 
+    .form-submit:disabled {
+      opacity: 0.6;
+      cursor: wait;
+      transform: none;
+    }
+
+    /* 機械的な送信を見分けるための入力欄。人には見せない */
+    .form-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .form-status {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.8;
+      background: var(--sage-50);
+      color: var(--ink);
+    }
+    .form-status.is-error {
+      background: #FBEDEA;
+      color: #8A2E1F;
+    }
+
     /* ================ FOOTER ================ */
     .site-footer {
       background: var(--sage-900);
@@ -1529,9 +1558,14 @@
             <span>個人情報の取り扱いに同意のうえ、送信します。ご記入いただいた内容は、ご相談への回答のためだけに使用いたします。</span>
           </label>
 
+          <div class="form-hp" aria-hidden="true">
+            <label>ウェブサイト <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
           <button type="submit" class="form-submit">
             送信する
           </button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
     </div>
@@ -1612,10 +1646,43 @@
     // ===== Auto year =====
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // ===== Prevent submit (demo) =====
-    document.querySelector('.contact-form').addEventListener('submit', (e) => {
+    // ===== Contact form =====
+    // 送信先は Google Apps Script のウェブアプリの URL（gas/README.md の手順で発行する）。
+    // 空のうちは送信せず、デモの案内を出す。
+    const CONTACT_ENDPOINT = '';
+    const contactForm = document.querySelector('.contact-form');
+    const formStatus = document.getElementById('form-status');
+    const submitButton = contactForm.querySelector('.form-submit');
+    const showStatus = (text, isError) => {
+      formStatus.textContent = text;
+      formStatus.classList.toggle('is-error', isError);
+      formStatus.hidden = false;
+    };
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      alert('送信フォームはデモです。実運用時にはフォーム送信サービスを設定してください。');
+      if (!CONTACT_ENDPOINT) {
+        alert('送信フォームはデモです。実運用時にはフォーム送信サービスを設定してください。');
+        return;
+      }
+      if (!contactForm.reportValidity()) return;
+      submitButton.disabled = true;
+      showStatus('送信しています…', false);
+      try {
+        // 追加のヘッダーを付けない送り方にする（Apps Script が受け付ける形）
+        const res = await fetch(CONTACT_ENDPOINT, {
+          method: 'POST',
+          body: new URLSearchParams(new FormData(contactForm)),
+          redirect: 'follow',
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'failed');
+        contactForm.reset();
+        showStatus('送信しました。内容を確認のうえ、ご連絡いたします。', false);
+      } catch (err) {
+        showStatus('送信できませんでした。お手数ですが、お電話（080-5032-7569）でご連絡ください。', true);
+      } finally {
+        submitButton.disabled = false;
+      }
     });
   </script>
 </body>
