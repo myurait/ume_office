@@ -6,6 +6,7 @@ export default defineConfig({
 		compatibilityDate: "2026-12-01",
 		entrypoint: "worker/index.js",
 		workersDev: true,
+		domains: ["umesato-legal.com"],
 		assets: {
 			runWorkerFirst: [
 				"/api/*",
