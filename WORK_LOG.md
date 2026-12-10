@@ -430,7 +430,7 @@ Cloudflare でメールを無料で扱えるようになったという報道を
 依頼者が、取得する独自ドメインを `umesato-legal.com` に決めた。OGP は本番公開後の URL にするため、このドメインを指すよう指示。
 
 - OGP の公開 URL と共有画像の URL（`og:url`・`og:image`・`twitter:image`）を、仮入力の `umesato-yuki.com` から `https://umesato-legal.com/` に変更。仮設定である旨のコメントは削除した。本体と dist へ反映
-- ドメインはまだ取得していない。取得して公開するまでは、共有したときのプレビュー画像は表示されない
+- 依頼者が Cloudflare Registrar で `umesato-legal.com` を取得した。ネームサーバーは Cloudflare になっている。サイトをこのドメインで公開するまでは、共有したときのプレビュー画像は表示されない
 
 ---
 
