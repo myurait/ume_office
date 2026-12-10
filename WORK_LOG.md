@@ -443,6 +443,18 @@ Cloudflare でメールを無料で扱えるようになったという報道を
 - `https://umesato-legal.com/` が最新の `index.html` と同じ内容を返し、共有画像 `assets/images/ogp.jpg` も開けることを確認した
 - 依頼者の指示で、`www.umesato-legal.com` を `umesato-legal.com` へ転送するようにした。`www` に `umesato-legal.com` へのプロキシ付き CNAME を作り、ゾーンの転送のルール（`cf rulesets entrypoint replace http_request_dynamic_redirect`）で、`www` へのアクセスをパスとクエリを保ったまま `https://umesato-legal.com` へ 301 で転送する。`http://www.umesato-legal.com/` も `https://umesato-legal.com/` へ転送されることを確認した
 
+### 40. 問い合わせフォームを Cloudflare Email Sending で動かす
+
+問い合わせがクライアントの Gmail に届くよう、メールの機能の実装を依頼。項目 37 の検討どおり、GAS ではなく Cloudflare の中で完結させた。
+
+- サイトの配信を Pages から Worker `umesato-legal` に移した。Worker は `dist/` をそのまま返し、`POST /api/contact` だけをコードで受け付ける。Pages の Functions はメールの送信の binding に対応していないため
+- 受付の処理は `worker/contact.js`。入力の決まりと通知メールの文面は GAS の受付と同じにし、選択肢に無いご相談内容の種類と、形の崩れたメールアドレスを断る確認を足した。試験は `worker/contact.test.js`
+- `umesato-legal.com` を Email Sending の送信元として登録した（DNS に `cf-bounce` の MX・SPF・DKIM と `_dmarc` が足された）。送信元は `contact@umesato-legal.com`
+- 受信先 `7569ume0806@gmail.com` を Cloudflare の宛先に登録した。Cloudflare のアカウントのアドレスと同じため、登録と同時に確認済みになり、クライアントの操作は要らなかった
+- 設定は `cf migrate` で `cloudflare.config.ts` と `wrangler.config.ts` に移し、`cf deploy` で公開する。手順は `worker/README.md`
+- `umesato-legal.com` を Pages から外し、Pages へ向けていた CNAME を消して、Worker の独自ドメインに付け替えた。`www` からの転送はそのまま動いている
+- フォームの送信先を `/api/contact` にし、デモの案内を消した。使わなくなった GAS の受付（`gas/`）は消した。GAS 案と違い、スプレッドシートの控えは残らない
+
 ---
 
 ## 依頼者が直接手を入れた箇所
