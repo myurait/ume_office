@@ -1646,9 +1646,7 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // ===== Contact form =====
-    // 送信先は Google Apps Script のウェブアプリの URL（gas/README.md の手順で発行する）。
-    // 空のうちは送信せず、デモの案内を出す。
-    const CONTACT_ENDPOINT = '';
+    const CONTACT_ENDPOINT = '/api/contact';
     const contactForm = document.querySelector('.contact-form');
     const formStatus = document.getElementById('form-status');
     const submitButton = contactForm.querySelector('.form-submit');
@@ -1659,19 +1657,13 @@
     };
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!CONTACT_ENDPOINT) {
-        alert('送信フォームはデモです。実運用時にはフォーム送信サービスを設定してください。');
-        return;
-      }
       if (!contactForm.reportValidity()) return;
       submitButton.disabled = true;
       showStatus('送信しています…', false);
       try {
-        // 追加のヘッダーを付けない送り方にする（Apps Script が受け付ける形）
         const res = await fetch(CONTACT_ENDPOINT, {
           method: 'POST',
           body: new URLSearchParams(new FormData(contactForm)),
-          redirect: 'follow',
         });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'failed');
