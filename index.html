@@ -1528,7 +1528,7 @@
           <div class="form-row two-col">
             <div>
               <label class="field-label" for="tel">電話番号 <span class="required"><span>必須</span></span></label>
-              <input class="field-input" type="tel" id="tel" name="tel" required autocomplete="tel">
+              <input class="field-input" type="tel" id="tel" name="tel" required autocomplete="tel" placeholder="例）080-1234-5678">
             </div>
             <div>
               <label class="field-label" for="email">メールアドレス</label>
@@ -1655,8 +1655,25 @@
       formStatus.classList.toggle('is-error', isError);
       formStatus.hidden = false;
     };
+    // 受付（worker/contact.js の isPhoneNumber）と同じ決まりで確かめる
+    const telInput = document.getElementById('tel');
+    const isPhoneNumber = (value) => {
+      const digits = value.trim()
+        .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+        .replace(/[\s\-‐－ー（）()]/g, '');
+      return /^0\d0\d{8}$/.test(digits) || /^0[1-9][1-9]\d{7}$/.test(digits);
+    };
+    const checkTel = () => {
+      telInput.setCustomValidity(
+        !telInput.value.trim() || isPhoneNumber(telInput.value)
+          ? ''
+          : '電話番号は、市外局番から入力してください（例：080-1234-5678）',
+      );
+    };
+    telInput.addEventListener('input', checkTel);
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      checkTel();
       if (!contactForm.reportValidity()) return;
       submitButton.disabled = true;
       showStatus('送信しています…', false);

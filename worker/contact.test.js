@@ -74,6 +74,23 @@ test('選択肢に無い相談の種類や形の崩れたメールアドレス�
   assert.equal(env.sent.length, 0);
 });
 
+test('市外局番から始まる10桁か11桁の電話番号は、区切りや全角の数字でも受け付ける', async () => {
+  for (const tel of ['080-1234-5678', '043 486 0000', '(043)486-0000', '０８０－１２３４－５６７８', '0120-123-456', '05012345678']) {
+    const env = makeEnv();
+    const res = await handleContact(post({ ...valid, tel }), env, receivedAt);
+    assert.deepEqual(await res.json(), { ok: true }, tel);
+  }
+});
+
+test('電話番号として成り立たない入力は送らない', async () => {
+  for (const tel of ['1234', '080-1234-567', '080-1234-56789', '80-1234-5678', '080-abcd-5678', '+81-80-1234-5678']) {
+    const env = makeEnv();
+    const res = await handleContact(post({ ...valid, tel }), env);
+    assert.deepEqual(await res.json(), { ok: false, error: 'invalid:tel' }, tel);
+    assert.equal(env.sent.length, 0);
+  }
+});
+
 test('見えない入力欄に値があれば、成功を返して送らない', async () => {
   const env = makeEnv();
   const res = await handleContact(post({ ...valid, website: 'http://spam.example' }), env);

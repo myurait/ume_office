@@ -12,6 +12,15 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (value) => String(value ?? '').trim();
 const oneLine = (value) => clean(value).replace(/[\r\n]+/g, ' ');
 
+// 全角の数字と区切りも受け付け、区切りを除いて国内の番号かを見る。
+// 携帯・IP 電話などの「0X0」で始まる番号は11桁、固定電話とフリーダイヤル（0120）は10桁
+export function isPhoneNumber(value) {
+  const digits = clean(value)
+    .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+    .replace(/[\s\-‐－ー（）()]/g, '');
+  return /^0\d0\d{8}$/.test(digits) || /^0[1-9][1-9]\d{7}$/.test(digits);
+}
+
 export function validate(p) {
   for (const key of REQUIRED) {
     if (!clean(p[key])) return 'missing:' + key;
@@ -19,6 +28,7 @@ export function validate(p) {
   for (const key of Object.keys(MAX_LENGTH)) {
     if (clean(p[key]).length > MAX_LENGTH[key]) return 'too_long:' + key;
   }
+  if (!isPhoneNumber(p.tel)) return 'invalid:tel';
   if (!Object.hasOwn(TOPICS, p.topic)) return 'invalid:topic';
   if (clean(p.email) && !EMAIL_PATTERN.test(clean(p.email))) return 'invalid:email';
   if (p.consent !== 'on') return 'missing:consent';
