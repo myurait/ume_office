@@ -454,6 +454,7 @@ Cloudflare でメールを無料で扱えるようになったという報道を
 - 設定は `cf migrate` で `cloudflare.config.ts` と `wrangler.config.ts` に移し、`cf deploy` で公開する。手順は `worker/README.md`
 - `umesato-legal.com` を Pages から外し、Pages へ向けていた CNAME を消して、Worker の独自ドメインに付け替えた。`www` からの転送はそのまま動いている
 - フォームの送信先を `/api/contact` にし、デモの案内を消した。使わなくなった GAS の受付（`gas/`）は消した。GAS 案と違い、スプレッドシートの控えは残らない
+- 2026-12-10、本番の `/api/contact` へ試験の問い合わせ（お名前「試験」、ご相談内容「その他」）を 1 通送り、Email Sending が送信を受け付けたことを確かめた。Gmail への到着はクライアントの受信箱で確かめる
 
 ---
 
