@@ -440,7 +440,8 @@ Cloudflare でメールを無料で扱えるようになったという報道を
 - Cloudflare の CLI `cf`（1.0.0）をグローバルに入れ、このサイト用のログインのプロファイル `ume-office` を作ってリポジトリのフォルダに結び付けた。ほかのプロダクトは別のプロファイルを使う
 - 最新の `dist` を Pages にデプロイした。`cf` に Pages へファイルを上げるコマンドが無いため、`ume-office` のログインのトークンとアカウント ID を環境変数で渡して `npx wrangler@4 pages deploy dist --project-name umesato-legal --branch main` を実行した。Wrangler 自体のログインは作っていない
 - `cf pages domains create umesato-legal --name umesato-legal.com` でドメインを登録し、`cf dns records create` で `umesato-legal.com` から `umesato-legal.pages.dev` へのプロキシ付き CNAME を作った。コマンドでの登録では管理画面と違い CNAME が自動で作られない。CNAME を作った後に `cf pages domains validation retry` で検証をやり直し、有効になった
-- `https://umesato-legal.com/` が最新の `index.html` と同じ内容を返し、共有画像 `assets/images/ogp.jpg` も開けることを確認した。`www.umesato-legal.com` は設定していない
+- `https://umesato-legal.com/` が最新の `index.html` と同じ内容を返し、共有画像 `assets/images/ogp.jpg` も開けることを確認した
+- 依頼者の指示で、`www.umesato-legal.com` を `umesato-legal.com` へ転送するようにした。`www` に `umesato-legal.com` へのプロキシ付き CNAME を作り、ゾーンの転送のルール（`cf rulesets entrypoint replace http_request_dynamic_redirect`）で、`www` へのアクセスをパスとクエリを保ったまま `https://umesato-legal.com` へ 301 で転送する。`http://www.umesato-legal.com/` も `https://umesato-legal.com/` へ転送されることを確認した
 
 ---
 
