@@ -12,12 +12,17 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (value) => String(value ?? '').trim();
 const oneLine = (value) => clean(value).replace(/[\r\n]+/g, ' ');
 
-// 全角の数字と区切りも受け付け、区切りを除いて国内の番号かを見る。
+// 全角の数字と、ハイフンに見える文字（全角のハイフン・伸ばし棒など）を半角に直す
+export function normalizeTel(value) {
+  return clean(value)
+    .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+    .replace(/[‐‑–—−－ーｰ]/g, '-');
+}
+
+// 区切りを除いて国内の番号かを見る。
 // 携帯・IP 電話などの「0X0」で始まる番号は11桁、固定電話とフリーダイヤル（0120）は10桁
 export function isPhoneNumber(value) {
-  const digits = clean(value)
-    .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
-    .replace(/[\s\-‐－ー（）()]/g, '');
+  const digits = normalizeTel(value).replace(/[\s\-（）()]/g, '');
   return /^0\d0\d{8}$/.test(digits) || /^0[1-9][1-9]\d{7}$/.test(digits);
 }
 
@@ -50,7 +55,7 @@ export function buildNotification(p, receivedAt) {
   const entry = {
     name: oneLine(p.name),
     furigana: oneLine(p.furigana),
-    tel: oneLine(p.tel),
+    tel: oneLine(normalizeTel(p.tel)),
     email: oneLine(p.email),
     topic: TOPICS[p.topic],
     message: clean(p.message),

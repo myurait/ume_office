@@ -975,18 +975,118 @@
       overflow: hidden;
     }
 
-    .form-status {
-      margin-top: 16px;
+    /* ================ FORM MODAL ================ */
+    body:has(.modal[open]) { overflow: hidden; }
+
+    .modal {
+      width: min(560px, calc(100% - 32px));
+      max-height: calc(100dvh - 32px);
+      margin: auto;
+      padding: 40px 36px 32px;
+      border: none;
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: var(--shadow-lg);
+    }
+    .modal::backdrop {
+      background: rgba(30, 40, 20, 0.45);
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .modal-lead {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .confirm-list {
+      border-top: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .confirm-list div {
+      display: grid;
+      grid-template-columns: 9em 1fr;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .confirm-list dt {
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .confirm-list dd {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .modal-error {
+      margin: -12px 0 24px;
       padding: 14px 16px;
       border-radius: 8px;
       font-size: 14px;
       line-height: 1.8;
-      background: var(--sage-50);
-      color: var(--ink);
-    }
-    .form-status.is-error {
       background: #FBEDEA;
       color: #8A2E1F;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .modal-actions button {
+      flex: 1;
+      padding: 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: background 0.2s ease;
+    }
+    .modal-back {
+      background: var(--cream);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .modal-back:hover { background: var(--cream-dark); }
+    .modal-primary {
+      background: var(--sage-700);
+      color: var(--white);
+    }
+    .modal-primary:hover { background: var(--sage-800); }
+    .modal-actions button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .modal-done {
+      text-align: center;
+    }
+    .modal-done-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: var(--sage-50);
+      color: var(--sage-700);
+      display: grid;
+      place-items: center;
+    }
+    .modal-done .modal-lead { margin-bottom: 28px; }
+
+    @media (max-width: 560px) {
+      .modal { padding: 32px 20px 24px; }
+      .confirm-list div { grid-template-columns: 1fr; gap: 2px; }
+      .modal-actions { flex-direction: column-reverse; }
     }
 
     /* ================ FOOTER ================ */
@@ -1564,8 +1664,36 @@
           <button type="submit" class="form-submit">
             送信する
           </button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
         </form>
+
+        <dialog class="modal" id="confirm-modal" aria-labelledby="confirm-title">
+          <h3 class="modal-title" id="confirm-title">入力内容の確認</h3>
+          <p class="modal-lead">次の内容で送信します。よろしければ「送信する」を押してください。</p>
+          <dl class="confirm-list">
+            <div><dt>お名前</dt><dd data-field="name"></dd></div>
+            <div><dt>ふりがな</dt><dd data-field="furigana"></dd></div>
+            <div><dt>電話番号</dt><dd data-field="tel"></dd></div>
+            <div><dt>メールアドレス</dt><dd data-field="email"></dd></div>
+            <div><dt>ご相談内容の種類</dt><dd data-field="topic"></dd></div>
+            <div><dt>ご相談内容</dt><dd data-field="message"></dd></div>
+          </dl>
+          <p class="modal-error" id="confirm-error" role="alert" hidden>送信できませんでした。お手数ですが、お電話（080-5032-7569）でご連絡ください。</p>
+          <div class="modal-actions">
+            <button type="button" class="modal-back" id="confirm-back">修正する</button>
+            <button type="button" class="modal-primary" id="confirm-send">送信する</button>
+          </div>
+        </dialog>
+
+        <dialog class="modal modal-done" id="done-modal" aria-labelledby="done-title">
+          <div class="modal-done-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h3 class="modal-title" id="done-title">送信しました</h3>
+          <p class="modal-lead">お問い合わせありがとうございます。<br>内容を確認のうえ、ご連絡いたします。</p>
+          <div class="modal-actions">
+            <button type="button" class="modal-primary" id="done-close">閉じる</button>
+          </div>
+        </dialog>
       </div>
     </div>
   </section>
@@ -1648,21 +1776,37 @@
     // ===== Contact form =====
     const CONTACT_ENDPOINT = '/api/contact';
     const contactForm = document.querySelector('.contact-form');
-    const formStatus = document.getElementById('form-status');
-    const submitButton = contactForm.querySelector('.form-submit');
-    const showStatus = (text, isError) => {
-      formStatus.textContent = text;
-      formStatus.classList.toggle('is-error', isError);
-      formStatus.hidden = false;
-    };
-    // 受付（worker/contact.js の isPhoneNumber）と同じ決まりで確かめる
+    const confirmModal = document.getElementById('confirm-modal');
+    const confirmError = document.getElementById('confirm-error');
+    const confirmBack = document.getElementById('confirm-back');
+    const confirmSend = document.getElementById('confirm-send');
+    const doneModal = document.getElementById('done-modal');
+    let sending = false;
+    // 受付（worker/contact.js の normalizeTel・isPhoneNumber）と同じ決まりで直し、確かめる
     const telInput = document.getElementById('tel');
+    const normalizeTel = (value) => value
+      .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+      .replace(/[‐‑–—−－ーｰ]/g, '-');
     const isPhoneNumber = (value) => {
-      const digits = value.trim()
-        .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
-        .replace(/[\s\-‐－ー（）()]/g, '');
+      const digits = normalizeTel(value).replace(/[\s\-（）()]/g, '');
       return /^0\d0\d{8}$/.test(digits) || /^0[1-9][1-9]\d{7}$/.test(digits);
     };
+    // 1文字を1文字に置き換えるので、カーソルの位置はそのまま戻せる。
+    // 日本語入力の変換中に書き換えると変換が崩れるため、確定してから直す
+    const replaceTel = () => {
+      const fixed = normalizeTel(telInput.value);
+      if (fixed === telInput.value) return;
+      const { selectionStart, selectionEnd } = telInput;
+      telInput.value = fixed;
+      telInput.setSelectionRange(selectionStart, selectionEnd);
+    };
+    telInput.addEventListener('input', (e) => {
+      if (!e.isComposing) replaceTel();
+    });
+    telInput.addEventListener('compositionend', () => {
+      replaceTel();
+      checkTel();
+    });
     const checkTel = () => {
       telInput.setCustomValidity(
         !telInput.value.trim() || isPhoneNumber(telInput.value)
@@ -1673,10 +1817,37 @@
     telInput.addEventListener('input', checkTel);
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      replaceTel();
       checkTel();
       if (!contactForm.reportValidity()) return;
-      submitButton.disabled = true;
-      showStatus('送信しています…', false);
+      const topicSelect = contactForm.elements.topic;
+      const shown = {
+        name: contactForm.elements.name.value,
+        furigana: contactForm.elements.furigana.value,
+        tel: contactForm.elements.tel.value,
+        email: contactForm.elements.email.value,
+        topic: topicSelect.options[topicSelect.selectedIndex].text,
+        message: contactForm.elements.message.value,
+      };
+      confirmModal.querySelectorAll('[data-field]').forEach((dd) => {
+        dd.textContent = shown[dd.dataset.field].trim() || '（未記入）';
+      });
+      confirmError.hidden = true;
+      confirmModal.showModal();
+    });
+
+    confirmBack.addEventListener('click', () => confirmModal.close());
+    // 送信中は Esc で閉じさせない
+    confirmModal.addEventListener('cancel', (e) => {
+      if (sending) e.preventDefault();
+    });
+
+    confirmSend.addEventListener('click', async () => {
+      sending = true;
+      confirmSend.disabled = true;
+      confirmBack.disabled = true;
+      confirmSend.textContent = '送信しています…';
+      confirmError.hidden = true;
       try {
         const res = await fetch(CONTACT_ENDPOINT, {
           method: 'POST',
@@ -1685,13 +1856,19 @@
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'failed');
         contactForm.reset();
-        showStatus('送信しました。内容を確認のうえ、ご連絡いたします。', false);
+        confirmModal.close();
+        doneModal.showModal();
       } catch (err) {
-        showStatus('送信できませんでした。お手数ですが、お電話（080-5032-7569）でご連絡ください。', true);
+        confirmError.hidden = false;
       } finally {
-        submitButton.disabled = false;
+        sending = false;
+        confirmSend.disabled = false;
+        confirmBack.disabled = false;
+        confirmSend.textContent = '送信する';
       }
     });
+
+    document.getElementById('done-close').addEventListener('click', () => doneModal.close());
   </script>
 </body>
 </html>

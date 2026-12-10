@@ -82,6 +82,15 @@ test('市外局番から始まる10桁か11桁の電話番号は、区切りや�
   }
 });
 
+test('全角の数字と、全角のハイフン・伸ばし棒は、半角に直して通知に載せる', async () => {
+  for (const tel of ['０８０－１２３４－５６７８', '０８０ー１２３４ー５６７８', '080ｰ1234−5678']) {
+    const env = makeEnv();
+    const res = await handleContact(post({ ...valid, tel }), env, receivedAt);
+    assert.deepEqual(await res.json(), { ok: true }, tel);
+    assert.ok(env.sent[0].text.includes('電話番号：080-1234-5678'), tel);
+  }
+});
+
 test('電話番号として成り立たない入力は送らない', async () => {
   for (const tel of ['1234', '080-1234-567', '080-1234-56789', '80-1234-5678', '080-abcd-5678', '+81-80-1234-5678']) {
     const env = makeEnv();
