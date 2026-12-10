@@ -430,7 +430,17 @@ Cloudflare でメールを無料で扱えるようになったという報道を
 依頼者が、取得する独自ドメインを `umesato-legal.com` に決めた。OGP は本番公開後の URL にするため、このドメインを指すよう指示。
 
 - OGP の公開 URL と共有画像の URL（`og:url`・`og:image`・`twitter:image`）を、仮入力の `umesato-yuki.com` から `https://umesato-legal.com/` に変更。仮設定である旨のコメントは削除した。本体と dist へ反映
-- 依頼者が Cloudflare Registrar で `umesato-legal.com` を取得した。ネームサーバーは Cloudflare になっている。サイトをこのドメインで公開するまでは、共有したときのプレビュー画像は表示されない
+- 依頼者が Cloudflare Registrar で `umesato-legal.com` を取得した。ネームサーバーは Cloudflare になっている
+
+### 39. umesato-legal.com での公開
+
+取得したドメインで、公開中のサイトを見られるようにするよう依頼。Workers の方は止めたいとの指示。
+
+- 公開していたのは Pages のプロジェクト `umesato-legal` で、内容は 9 月の古いものだった。`umesato-legal.7569ume0806.workers.dev` はエラー（1042）を返しており、アカウントに Worker は残っていなかったため、止める作業は要らなかった
+- Cloudflare の CLI `cf`（1.0.0）をグローバルに入れ、このサイト用のログインのプロファイル `ume-office` を作ってリポジトリのフォルダに結び付けた。ほかのプロダクトは別のプロファイルを使う
+- 最新の `dist` を Pages にデプロイした。`cf` に Pages へファイルを上げるコマンドが無いため、`ume-office` のログインのトークンとアカウント ID を環境変数で渡して `npx wrangler@4 pages deploy dist --project-name umesato-legal --branch main` を実行した。Wrangler 自体のログインは作っていない
+- `cf pages domains create umesato-legal --name umesato-legal.com` でドメインを登録し、`cf dns records create` で `umesato-legal.com` から `umesato-legal.pages.dev` へのプロキシ付き CNAME を作った。コマンドでの登録では管理画面と違い CNAME が自動で作られない。CNAME を作った後に `cf pages domains validation retry` で検証をやり直し、有効になった
+- `https://umesato-legal.com/` が最新の `index.html` と同じ内容を返し、共有画像 `assets/images/ogp.jpg` も開けることを確認した。`www.umesato-legal.com` は設定していない
 
 ---
 
